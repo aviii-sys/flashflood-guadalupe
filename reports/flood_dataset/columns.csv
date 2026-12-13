@@ -29,5 +29,10 @@ flood_ge10ft_next_1h,Int8,669669
 flood_ge10ft_next_3h,Int8,668712
 target_class,Int8,669669
 stage_ge10ft_now,Int8,670139
+nws_category_now,string,670139
+above_action_25ft_now,Int8,670139
+above_flood_stage_30ft_now,Int8,670139
+reaches_action_25ft_next_1h,Int8,669669
+reaches_flood_stage_30ft_next_1h,Int8,669669
 storm_cluster_id,int32,673161
 split,str,673161

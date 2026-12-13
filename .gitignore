@@ -21,3 +21,6 @@ data/processed/
 
 # side-experiment CSVs (E24): large and, as a Kaggle competition dataset, not ours to redistribute; see archive/README.md
 archive/*.csv
+
+# fetch logs: local tracebacks, no research content
+reports/data_fetch_logs/

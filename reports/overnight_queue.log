@@ -1,0 +1,7 @@
+13:48:17 0/5 waiting for the Phase 1D rerun (GRU, LSTM, classical) to finish
+13:59:18 1/5 Phase 1D evaluation on the rerun (CPU, in the background)
+13:59:18 2/5 Phase 1E GRU 24 h, seeds 0-2 (matched comparator of the hybrid)
+14:32:23 3/5 hybrid S0 main runs, seeds 0-2
+16:50:22 4/5 hybrid ablations (Transformer-only, LSTM-only), seed 0
+17:28:36 5/5 hybrid evaluation on the reruns
+17:28:58 queue done (exit 0)

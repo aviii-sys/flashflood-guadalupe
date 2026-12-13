@@ -128,3 +128,16 @@ def test_loaders_cut_at_the_saved_record_end_unless_asked_not_to(tmp_path):
     pd.DataFrame({"00065": [3.0, 3.1, 3.2, 3.3, 3.4], "00065_cd": "A", "00060": 100.0, "00060_cd": "A"}, index=pd.Index(t, name="datetime")).to_csv(tmp_path / "iv_x.csv")
     assert data.load_stage(str(tmp_path)).index.max() == data.STAGE_END
     assert data.load_stage(str(tmp_path), end=None).index.max() == t[-1]
+
+
+def test_nws_danger_levels_match_the_fetched_gauge_file_and_categorise_readings():
+    import json
+    from pathlib import Path
+    assert data.NWS_STAGES == {"action": 25.0, "minor": 30.0, "moderate": 36.0, "major": 39.0}
+    f = Path("data/raw/meta/nws_gauge.json")
+    if f.exists():
+        cats = json.loads(f.read_text())["flood"]["categories"]
+        assert {k: float(v["stage"]) for k, v in cats.items()} == data.NWS_STAGES
+    got = data.nws_category(pd.Series([np.nan, 3.0, 24.99, 25.0, 29.99, 30.0, 36.0, 39.0])).tolist()
+    assert got[1:] == ["no_flooding", "no_flooding", "action", "action", "minor", "moderate", "major"]
+    assert pd.isna(got[0])

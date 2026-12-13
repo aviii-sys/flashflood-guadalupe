@@ -6,7 +6,7 @@ IMPORTANT: PyTorch and XGBoost crash (segmentation fault, OpenMP clash) when bot
 separate processes:   python scripts/run_phase1d_cv.py --stage dl    and    python scripts/run_phase1d_cv.py --stage classical     [--quick]
 
 Optimizer and dropout for the deep stage (defaults reproduce the saved E14 runs):  --optimizer adam|adagrad  --dropout P (on the encoder summary)
---lr R (default 1e-3; try 1e-2 with adagrad). Any of them requires --out other than reports/phase1d.
+--lr R (default 1e-3; try 1e-2 with adagrad). Any of them requires --out other than reports/phase1d.  --archs gru trains one model only.
 """
 import argparse
 import hashlib
@@ -57,7 +57,7 @@ def setup():
     return ctx, spec, any_elig
 
 
-def stage_dl(quick: bool, optimizer: str = "adam", dropout: float = 0.0, lr: float = 1e-3) -> None:
+def stage_dl(quick: bool, optimizer: str = "adam", dropout: float = 0.0, lr: float = 1e-3, archs=tuple(ARCHS), seeds=(SEED,)) -> None:
     import torch
     from flashflood import dl
     from flashflood.seq import SeqData
@@ -80,18 +80,18 @@ def stage_dl(quick: bool, optimizer: str = "adam", dropout: float = 0.0, lr: flo
         Y = np.stack([np.nan_to_num(ctx.tg[h], nan=0.0) for h in HZ], axis=1).astype(np.float32) / sigma
         Mk = np.stack([ctx.elig[h] for h in HZ], axis=1).astype(np.float32)
         Yt, Mt, sig_t = torch.tensor(Y, device=device), torch.tensor(Mk, device=device), torch.tensor(sigma, device=device)
-        for arch in ARCHS:
-            d = RUNS / f"fold{k}_{arch}_h{HIDDEN}_s{SEED}"
+        for arch, seed in [(a_, s_) for a_ in archs for s_ in seeds]:
+            d = RUNS / f"fold{k}_{arch}_h{HIDDEN}_s{seed}"
             if (d / "predictions.npz").exists():
                 continue
             d.mkdir(parents=True, exist_ok=True)
             t0 = time.time()
-            net, hist = dl.train_run(arch, HIDDEN, SEED, sd, Yt, Mt, sig_t, train_idx, val_idx, log=log, **kw)
+            net, hist = dl.train_run(arch, HIDDEN, seed, sd, Yt, Mt, sig_t, train_idx, val_idx, log=log, **kw)
             pt = dl.predict(net, sd, test_idx, sig_t)
             torch.save(net.state_dict(), d / "checkpoint.pt")
             np.savez_compressed(d / "predictions.npz", test_idx=test_idx, pred_test=pt.astype(np.float32))
             best = min(hist, key=lambda x: x["val_loss"])
-            cfg = {"experiment": "E14 phase1d", "fold": k, "arch": arch, "hidden": HIDDEN, "seed": SEED, "window_steps": WINDOW, "optimizer": optimizer, "lr": lr, "summary_dropout": dropout, "batch": 512,
+            cfg = {"experiment": "E14 phase1d", "fold": k, "arch": arch, "hidden": HIDDEN, "seed": seed, "window_steps": WINDOW, "optimizer": optimizer, "lr": lr, "summary_dropout": dropout, "batch": 512,
                    "grad_clip": 1.0, "max_epochs": kw["max_epochs"], "patience": kw.get("patience"), "rows_per_epoch": kw["rows_per_epoch"], "epochs_run": len(hist),
                    "best_epoch": best["epoch"], "best_val_scaled_loss": best["val_loss"], "train_seconds": round(time.time() - t0, 1), "norm_stats_fit_on_fold_train_only": sd.stats,
                    "sigma_ft": dict(zip(HZ, map(float, sigma))), "rows": {"train": len(train_idx), "val": len(val_idx), "test": len(test_idx)},
@@ -191,6 +191,8 @@ if __name__ == "__main__":
     ap.add_argument("--optimizer", choices=("adam", "adagrad"), default="adam")
     ap.add_argument("--dropout", type=float, default=0.0, help="dropout ratio on the GRU/LSTM encoder summary (default 0, as saved)")
     ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--seeds", default=str(SEED), help="comma-separated seeds (default 0, as saved)")
+    ap.add_argument("--archs", default=",".join(ARCHS), help="comma-separated deep models to train (default gru,lstm)")
     a = ap.parse_args()
     custom = (a.optimizer, a.dropout, a.lr) != ("adam", 0.0, 1e-3)
     if custom and Path(a.out).resolve() == OUT.resolve():
@@ -200,7 +202,10 @@ if __name__ == "__main__":
     OUT = Path(a.out)
     RUNS = OUT / "runs"
     if a.stage == "dl":
-        stage_dl(a.quick, a.optimizer, a.dropout, a.lr)
+        archs = tuple(x for x in a.archs.split(",") if x)
+        if not archs or set(archs) - set(ARCHS):
+            ap.error(f"--archs must be a subset of {ARCHS}")
+        stage_dl(a.quick, a.optimizer, a.dropout, a.lr, archs, tuple(int(x) for x in a.seeds.split(",")))
     elif a.stage == "classical":
         stage_classical(a.quick)
     else:

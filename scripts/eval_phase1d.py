@@ -1,6 +1,6 @@
 """Evaluate the Phase 1D blocked chronological cross-validation (E14).  RETROSPECTIVE blocked CV: not untouched external validation.
 Pools the six held-out blocks into one out-of-fold (OOF) prediction set per model.   Usage: python scripts/eval_phase1d.py
-Outputs: reports/phase1d/{tables,figures}, oof_predictions.csv.gz
+Outputs: reports/phase1d/{tables,figures}, oof_predictions.csv.gz   (--root DIR reads DIR/runs and writes there instead, e.g. a rerun folder)
 """
 import json
 from pathlib import Path
@@ -237,4 +237,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import argparse
+    _ap = argparse.ArgumentParser()
+    _ap.add_argument("--root", default=str(OUT), help="folder holding runs/, fold_specification.csv and event_to_fold_mapping.csv; outputs go here")
+    OUT = Path(_ap.parse_args().root)
+    RUNS, TAB, FIG = OUT / "runs", OUT / "tables", OUT / "figures"
+    for _p in (TAB, FIG):
+        _p.mkdir(parents=True, exist_ok=True)
     main()

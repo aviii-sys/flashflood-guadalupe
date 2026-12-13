@@ -93,6 +93,18 @@ def targets(s: pd.Series) -> dict:
     return {h: s.shift(-k) - s for h, k in HORIZONS.items()}
 
 
+# Official NWS flood categories for SRGT2 (= USGS 08167500), from data/raw/meta/nws_gauge.json (NWPS API, fetched 2026-12-13): the "danger levels".
+# A stage at or above a level means that category is reached; below 25 ft = no flooding. Flood stage proper is the minor level (30 ft).
+NWS_STAGES = {"action": 25.0, "minor": 30.0, "moderate": 36.0, "major": 39.0}
+
+
+def nws_category(stage: pd.Series) -> pd.Series:
+    """Official category of each reading: 'no_flooding' (< 25 ft), 'action', 'minor', 'moderate', 'major'; <NA> where the stage is missing."""
+    names = np.array(["no_flooding"] + list(NWS_STAGES))
+    i = np.searchsorted(np.array(list(NWS_STAGES.values())), stage.to_numpy(dtype=float), side="right")
+    return pd.Series(pd.array(names[i], dtype="string"), index=stage.index).mask(stage.isna())
+
+
 FLOOD_FT = 10.0          # the project's experimental flood-stage threshold (experiment.EXC["experimental_stage_10ft"]); not an official NWS stage
 
 

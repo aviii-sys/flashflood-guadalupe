@@ -10,6 +10,8 @@ Columns
   features    : Phase 1A hydrology features (s, d_15m ... d_24h, max24h, max72h) and, if present, ERA5 rain features; every value at t uses data <= t
   targets     : flood_ge10ft_next_{15m,30m,1h,3h} = 1 if the stage reaches >= 10 ft within the horizon, 0 if it stays below, empty if unknown;
                 target_class = flood_ge10ft_next_1h (the class chosen for this dataset)
+  danger level: official NWS levels for SRGT2 (action 25, flood stage 30, moderate 36, major 39 ft): nws_category_now, above_action_25ft_now,
+                above_flood_stage_30ft_now (descriptive, NOT targets), reaches_action_25ft_next_1h, reaches_flood_stage_30ft_next_1h (forward-looking labels)
   context     : stage_ge10ft_now (descriptive: is it already flooding? NOT a target), split (project chronological split), storm_cluster_id (0 = none)
 
 Use split / storm_cluster_id for any model evaluation: a random row split puts neighbouring 15-minute rows of one storm on both sides and inflates scores.
@@ -51,6 +53,12 @@ def build(use_rain: bool = True) -> tuple:
     df["target_class"] = df[f"flood_ge10ft_next_{TARGET_H}"]
     df["stage_ge10ft_now"] = pd.array(np.where(reg.stage_ft.notna(), (reg.stage_ft >= data.FLOOD_FT).astype(int), 0), dtype="Int8")
     df["stage_ge10ft_now"] = df["stage_ge10ft_now"].mask(reg.stage_ft.isna())
+    # official NWS danger levels (action 25, flood stage 30, moderate 36, major 39 ft): the level crossed now, and whether the next hour reaches them
+    df["nws_category_now"] = data.nws_category(reg.stage_ft)
+    df["above_action_25ft_now"] = (reg.stage_ft >= data.NWS_STAGES["action"]).astype("Int8").mask(reg.stage_ft.isna())
+    df["above_flood_stage_30ft_now"] = (reg.stage_ft >= data.NWS_STAGES["minor"]).astype("Int8").mask(reg.stage_ft.isna())
+    df["reaches_action_25ft_next_1h"] = data.flood_within(reg.stage_ft, data.HORIZONS["1h"], data.NWS_STAGES["action"])
+    df["reaches_flood_stage_30ft_next_1h"] = data.flood_within(reg.stage_ft, data.HORIZONS["1h"], data.NWS_STAGES["minor"])
     clusters = events.storm_clusters(s)
     cid = np.zeros(len(s), dtype=np.int32)
     for c in clusters.itertuples():
@@ -104,6 +112,17 @@ def card(df, bal, rain_note, bounds, clusters) -> str:
     lines += [
         "",
         f"Splits are the project's chronological split (validation from {vs:%Y-%m-%d %H:%M}, test from {ts:%Y-%m-%d %H:%M} UTC, boundaries moved outside storm clusters; `purge` rows sit in the 3 h before the validation start).",
+        "",
+        "## Official danger levels (NWS flood categories)",
+        "The National Weather Service sets fixed stages for this gauge (SRGT2); crossing one means that flood category is reached. Source: `data/raw/meta/nws_gauge.json` (NWPS API).",
+        "",
+        "| Category | Stage (ft) | 15-min readings at or above | Separate episodes (merged < 24 h) |",
+        "|---|---|---|---|",
+    ] + [f"| {name} | {thr:g} | {int((df.stage_ft >= thr).sum()):,} | {len(events.exceedance_events(df.s, thr))} |" for name, thr in data.NWS_STAGES.items()] + [
+        "",
+        f"Highest reading in the table: {df.stage_ft.max():.2f} ft at {df.stage_ft.idxmax()} UTC. Columns: `nws_category_now` (no_flooding / action / minor / moderate / major), "
+        "`above_action_25ft_now`, `above_flood_stage_30ft_now` (state at t, NOT targets) and `reaches_action_25ft_next_1h`, `reaches_flood_stage_30ft_next_1h` (labels built like `target_class`, from the next hour).",
+        "These official levels are crossed in only a handful of storms, too few to train or evaluate a model on, which is why `target_class` uses the experimental 10 ft level.",
         "",
         "## Cautions",
         "- **Most positives are trivial.** Where the river is already >= 10 ft at t, persistence predicts the label. The column `positive but not yet flooding` counts the rows that need a real warning; evaluate on those separately.",

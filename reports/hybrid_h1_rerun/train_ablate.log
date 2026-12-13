@@ -1,0 +1,20 @@
+[16:50:24] selected setting S0: {'name': 'S0', 'd_model': 64, 'n_heads': 4, 'n_layers': 2, 'ff_mult': 2, 'dropout': 0.1, 'norm_first': False, 'lstm_hidden': 64, 'short_steps': 24, 'lr': 0.001, 'warmup_steps': 0, 'optimizer': 'adam', 'summary_dropout': 0.0}
+[16:50:24] === ablate, fold 1
+[16:53:27] saved fold1_tonly_S0_s0: best epoch 2 val 0.0905 in 182.3s (9 epochs, 92148 params)
+[16:53:35] saved fold1_lonly_S0_s0: best epoch 0 val 0.0915 in 8.0s (7 epochs, 28212 params)
+[16:53:35] === ablate, fold 2
+[17:03:53] saved fold2_tonly_S0_s0: best epoch 20 val 1.3159 in 618.1s (27 epochs, 92148 params)
+[17:04:09] saved fold2_lonly_S0_s0: best epoch 5 val 1.3764 in 16.6s (12 epochs, 28212 params)
+[17:04:09] === ablate, fold 3
+[17:07:44] saved fold3_tonly_S0_s0: best epoch 2 val 3.6745 in 213.9s (9 epochs, 92148 params)
+[17:08:34] saved fold3_lonly_S0_s0: best epoch 38 val 2.8430 in 50.5s (40 epochs, 28212 params)
+[17:08:34] === ablate, fold 4
+[17:17:08] saved fold4_tonly_S0_s0: best epoch 15 val 0.3931 in 514.2s (22 epochs, 92148 params)
+[17:17:25] saved fold4_lonly_S0_s0: best epoch 6 val 0.3666 in 16.5s (13 epochs, 28212 params)
+[17:17:25] === ablate, fold 5
+[17:20:15] saved fold5_tonly_S0_s0: best epoch 0 val 0.3627 in 170.2s (7 epochs, 92148 params)
+[17:20:38] saved fold5_lonly_S0_s0: best epoch 11 val 0.2919 in 23.2s (18 epochs, 28212 params)
+[17:20:38] === ablate, fold 6
+[17:28:14] saved fold6_tonly_S0_s0: best epoch 13 val 0.2294 in 456.2s (20 epochs, 92148 params)
+[17:28:36] saved fold6_lonly_S0_s0: best epoch 10 val 0.1987 in 21.2s (17 epochs, 28212 params)
+[17:28:36] stage done

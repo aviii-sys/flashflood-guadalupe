@@ -1,0 +1,14 @@
+{
+  "setting_selected_on_validation": "S0",
+  "H1a_primary_claim_met": false,
+  "H1a_rule": "consistent improvement vs ridge H AND matched GRU 24 h at BOTH 1 h and 3 h in flood windows, no harm flag",
+  "H1a_consistent_cells": "0 of 4",
+  "H1b_improves_lead30_cells_rise4_and_stage10_at_1h_3h": {
+    "experimental_stage_10ft|1h": false,
+    "experimental_stage_10ft|3h": false,
+    "experimental_rise_4ft_3h|1h": false,
+    "experimental_rise_4ft_3h|3h": false
+  },
+  "H1b_any": false,
+  "stop_rule": "if neither H1a nor H1b is met: no further hybrid tuning on stage-only inputs"
+}

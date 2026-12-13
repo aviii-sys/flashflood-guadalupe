@@ -1,0 +1,7 @@
+[13:58:29] classical comparators fold 1 done (all-row RMSE, 0 validation events)
+[13:58:31] classical comparators fold 2 done (event-window RMSE, 5 validation events)
+[13:58:35] classical comparators fold 3 done (event-window RMSE, 7 validation events)
+[13:58:40] classical comparators fold 4 done (event-window RMSE, 7 validation events)
+[13:58:44] classical comparators fold 5 done (event-window RMSE, 8 validation events)
+[13:58:52] classical comparators fold 6 done (event-window RMSE, 4 validation events)
+[13:58:52] classical stage done

@@ -1,0 +1,26 @@
+[14:32:25] selected setting S0: {'name': 'S0', 'd_model': 64, 'n_heads': 4, 'n_layers': 2, 'ff_mult': 2, 'dropout': 0.1, 'norm_first': False, 'lstm_hidden': 64, 'short_steps': 24, 'lr': 0.001, 'warmup_steps': 0, 'optimizer': 'adam', 'summary_dropout': 0.0}
+[14:32:25] === main, fold 1
+[14:34:55] saved fold1_hybrid_S0_s0: best epoch 0 val 0.0864 in 149.1s (7 epochs, 118004 params)
+[14:37:46] saved fold1_hybrid_S0_s1: best epoch 1 val 0.0905 in 171.7s (8 epochs, 118004 params)
+[14:40:22] saved fold1_hybrid_S0_s2: best epoch 0 val 0.0878 in 155.9s (7 epochs, 118004 params)
+[14:40:22] === main, fold 2
+[14:51:29] saved fold2_hybrid_S0_s0: best epoch 20 val 1.2502 in 667.2s (27 epochs, 118004 params)
+[14:59:54] saved fold2_hybrid_S0_s1: best epoch 14 val 1.3019 in 504.4s (21 epochs, 118004 params)
+[15:06:43] saved fold2_hybrid_S0_s2: best epoch 10 val 1.2944 in 409.0s (17 epochs, 118004 params)
+[15:06:43] === main, fold 3
+[15:22:51] saved fold3_hybrid_S0_s0: best epoch 38 val 2.7884 in 968.0s (40 epochs, 118004 params)
+[15:34:10] saved fold3_hybrid_S0_s1: best epoch 21 val 2.9100 in 678.8s (28 epochs, 118004 params)
+[15:38:41] saved fold3_hybrid_S0_s2: best epoch 4 val 3.5288 in 270.9s (11 epochs, 118004 params)
+[15:38:41] === main, fold 4
+[15:43:58] saved fold4_hybrid_S0_s0: best epoch 6 val 0.3740 in 317.2s (13 epochs, 118004 params)
+[15:52:52] saved fold4_hybrid_S0_s1: best epoch 15 val 0.3539 in 534.2s (22 epochs, 118004 params)
+[16:02:10] saved fold4_hybrid_S0_s2: best epoch 16 val 0.3474 in 558.2s (23 epochs, 118004 params)
+[16:02:10] === main, fold 5
+[16:13:56] saved fold5_hybrid_S0_s0: best epoch 22 val 0.2855 in 705.9s (29 epochs, 118004 params)
+[16:20:35] saved fold5_hybrid_S0_s1: best epoch 9 val 0.2910 in 398.8s (16 epochs, 118004 params)
+[16:26:49] saved fold5_hybrid_S0_s2: best epoch 8 val 0.2920 in 373.3s (15 epochs, 118004 params)
+[16:26:49] === main, fold 6
+[16:34:49] saved fold6_hybrid_S0_s0: best epoch 13 val 0.1976 in 480.3s (20 epochs, 118004 params)
+[16:42:47] saved fold6_hybrid_S0_s1: best epoch 13 val 0.1940 in 478.1s (20 epochs, 118004 params)
+[16:50:21] saved fold6_hybrid_S0_s2: best epoch 12 val 0.1939 in 454.2s (19 epochs, 118004 params)
+[16:50:21] stage done

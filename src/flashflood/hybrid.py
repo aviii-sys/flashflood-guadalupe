@@ -43,7 +43,8 @@ SETTINGS = {
 
 
 class HybridNet(nn.Module):
-    def __init__(self, cfg: HybridCfg, use_t: bool = True, use_l: bool = True):
+    def __init__(self, cfg: HybridCfg, use_t: bool = True, use_l: bool = True, in_ch: int = 3, static_dim: int = 2):
+        """in_ch / static_dim: input channels and static inputs (3 and 2 for the stage-only runs; more with feature_seq.FeatureSeqData)."""
         super().__init__()
         if not (use_t or use_l):
             raise ValueError("at least one branch is required")
@@ -54,7 +55,7 @@ class HybridNet(nn.Module):
         z = 0
         if use_t:
             d = cfg.d_model
-            self.proj = nn.Linear(3, d)
+            self.proj = nn.Linear(in_ch, d)
             self.pos = nn.Parameter(torch.zeros(1, WINDOW, d))
             nn.init.normal_(self.pos, std=0.02)
             layer = nn.TransformerEncoderLayer(d, cfg.n_heads, cfg.ff_mult * d, cfg.dropout, batch_first=True, norm_first=cfg.norm_first)
@@ -62,9 +63,9 @@ class HybridNet(nn.Module):
             self.pool = nn.Linear(2 * d, d)
             z += d
         if use_l:
-            self.rnn = nn.LSTM(3, cfg.lstm_hidden, batch_first=True)
+            self.rnn = nn.LSTM(in_ch, cfg.lstm_hidden, batch_first=True)
             z += cfg.lstm_hidden
-        self.static = nn.Sequential(nn.Linear(2, 16), nn.ReLU())
+        self.static = nn.Sequential(nn.Linear(static_dim, 16), nn.ReLU())
         self.heads = nn.ModuleList([nn.Sequential(nn.Linear(z + 16, 32), nn.ReLU(), nn.Linear(32, 1)) for _ in range(N_H)])
 
     def encode_transformer(self, x):
@@ -95,12 +96,12 @@ def lr_factor(step: int, warmup_steps: int) -> float:
 
 
 def train_run_hybrid(cfg: HybridCfg, seed: int, sd: SeqData, Y: torch.Tensor, M: torch.Tensor, train_idx, val_idx, *, use_t=True, use_l=True, max_epochs=40, patience=6,
-                     rows_per_epoch=120000, batch=512, log=print):
+                     rows_per_epoch=120000, batch=512, log=print, in_ch: int = 3, static_dim: int = 2):
     """Same protocol as dl.train_run (optimizer cfg.optimizer, Adam unless changed; batch 512, 120,000 random rows per epoch, gradient clip 1.0, patience 6, best-validation checkpoint), plus the optional warm-up of `cfg`."""
     torch.manual_seed(seed)
     np.random.seed(seed)
     rng = np.random.default_rng(seed)
-    net = HybridNet(cfg, use_t, use_l).to(sd.device)
+    net = HybridNet(cfg, use_t, use_l, in_ch, static_dim).to(sd.device)
     opt = make_optimizer(net.parameters(), cfg.optimizer, cfg.lr)
     best, best_state, bad, hist, step = np.inf, None, 0, [], 0
     val_t = torch.tensor(val_idx, device=sd.device)

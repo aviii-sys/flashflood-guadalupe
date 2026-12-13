@@ -1,0 +1,26 @@
+[13:59:19] fold specification identical to Phase 1D
+[13:59:19] === fold 1: train 108826 / val 37125 / test 105066 rows
+[14:00:30] saved fold1_gru_w24h_h64_s0: best epoch 3 val 0.0901 in 69.9s
+[14:01:28] saved fold1_gru_w24h_h64_s1: best epoch 2 val 0.0907 in 58.0s
+[14:02:37] saved fold1_gru_w24h_h64_s2: best epoch 4 val 0.0908 in 69.1s
+[14:02:37] === fold 2: train 187495 / val 63522 / test 35038 rows
+[14:04:20] saved fold2_gru_w24h_h64_s0: best epoch 8 val 1.3216 in 103.2s
+[14:06:09] saved fold2_gru_w24h_h64_s1: best epoch 9 val 1.3270 in 108.6s
+[14:07:56] saved fold2_gru_w24h_h64_s2: best epoch 9 val 1.3073 in 107.3s
+[14:07:56] === fold 3: train 215926 / val 70128 / test 70053 rows
+[14:09:31] saved fold3_gru_w24h_h64_s0: best epoch 7 val 3.4872 in 95.2s
+[14:11:20] saved fold3_gru_w24h_h64_s1: best epoch 9 val 3.3944 in 109.3s
+[14:14:14] saved fold3_gru_w24h_h64_s2: best epoch 17 val 3.3265 in 173.2s
+[14:14:14] === fold 4: train 286096 / val 70011 / test 69788 rows
+[14:16:39] saved fold4_gru_w24h_h64_s0: best epoch 14 val 0.3584 in 145.1s
+[14:18:15] saved fold4_gru_w24h_h64_s1: best epoch 7 val 0.3708 in 95.8s
+[14:20:16] saved fold4_gru_w24h_h64_s2: best epoch 11 val 0.3659 in 121.2s
+[14:20:16] === fold 5: train 356053 / val 69842 / test 157447 rows
+[14:22:17] saved fold5_gru_w24h_h64_s0: best epoch 11 val 0.2915 in 121.4s
+[14:24:05] saved fold5_gru_w24h_h64_s1: best epoch 9 val 0.3022 in 108.3s
+[14:25:40] saved fold5_gru_w24h_h64_s2: best epoch 7 val 0.2922 in 94.7s
+[14:25:40] === fold 6: train 526033 / val 57309 / test 65458 rows
+[14:27:33] saved fold6_gru_w24h_h64_s0: best epoch 10 val 0.1928 in 112.5s
+[14:30:44] saved fold6_gru_w24h_h64_s1: best epoch 22 val 0.1895 in 191.6s
+[14:32:23] saved fold6_gru_w24h_h64_s2: best epoch 8 val 0.1947 in 99.0s
+[14:32:23] all runs done

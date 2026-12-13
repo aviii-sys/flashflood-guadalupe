@@ -1,5 +1,6 @@
 """Loading SAVED out-of-fold predictions (Phase 1D/1E and the hybrid runs) onto the project grid, as predicted stage CHANGES (ft) aligned at issue time.
 Everything is read-only: no model is retrained and no saved artifact is modified."""
+import os
 from pathlib import Path
 
 import numpy as np
@@ -8,8 +9,9 @@ import pandas as pd
 from . import data, folds
 
 HZ = list(data.HORIZONS)
-D1 = Path("reports/phase1d/runs")
-E1 = Path("reports/phase1e/runs")
+# Saved run folders; FLASHFLOOD_P1D_RUNS / FLASHFLOOD_P1E_RUNS point them at retrained copies (the originals were lost on 2026-12-13).
+D1 = Path(os.environ.get("FLASHFLOOD_P1D_RUNS", "reports/phase1d/runs"))
+E1 = Path(os.environ.get("FLASHFLOOD_P1E_RUNS", "reports/phase1e/runs"))
 
 
 def fold_spec(root: Path = Path(".")) -> pd.DataFrame:

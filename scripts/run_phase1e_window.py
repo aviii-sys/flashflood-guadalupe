@@ -1,6 +1,6 @@
 """Phase 1E (E16): GRU 24 h vs 72 h input window on the six Phase 1D folds with matched seeds 0, 1, 2 (36 trainings), per docs/PHASE1E_PROTOCOL.md.
 The input-window length is the only experimental variable. Resumable; writes to reports/phase1e/ only.
-Usage: python scripts/run_phase1e_window.py [--quick]
+Usage: python scripts/run_phase1e_window.py [--quick] [--windows 24] [--out reports/phase1e_rerun]
 """
 import argparse
 import hashlib
@@ -98,4 +98,9 @@ def main(quick: bool) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--quick", action="store_true")
-    main(ap.parse_args().quick)
+    ap.add_argument("--out", default=str(OUT), help="output folder (use a new one to retrain without touching the saved E16 runs)")
+    ap.add_argument("--windows", default="24,72", help="input windows in hours to train, from 24,72")
+    a = ap.parse_args()
+    OUT = Path(a.out); RUNS = OUT / "runs"
+    WINDOWS = {int(w): WINDOWS[int(w)] for w in a.windows.split(",")}
+    main(a.quick)

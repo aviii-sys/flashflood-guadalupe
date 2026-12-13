@@ -22,6 +22,19 @@ The record contains 20 separate >= 10 ft episodes (merged when < 24 h apart) in 
 
 Splits are the project's chronological split (validation from 2018-01-01 00:00, test from 2022-01-01 00:00 UTC, boundaries moved outside storm clusters; `purge` rows sit in the 3 h before the validation start).
 
+## Official danger levels (NWS flood categories)
+The National Weather Service sets fixed stages for this gauge (SRGT2); crossing one means that flood category is reached. Source: `data/raw/meta/nws_gauge.json` (NWPS API).
+
+| Category | Stage (ft) | 15-min readings at or above | Separate episodes (merged < 24 h) |
+|---|---|---|---|
+| action | 25 | 219 | 6 |
+| minor | 30 | 92 | 4 |
+| moderate | 36 | 8 | 1 |
+| major | 39 | 0 | 0 |
+
+Highest reading in the table: 36.75 ft at 2026-07-17 05:30:00+00:00 UTC. Columns: `nws_category_now` (no_flooding / action / minor / moderate / major), `above_action_25ft_now`, `above_flood_stage_30ft_now` (state at t, NOT targets) and `reaches_action_25ft_next_1h`, `reaches_flood_stage_30ft_next_1h` (labels built like `target_class`, from the next hour).
+These official levels are crossed in only a handful of storms, too few to train or evaluate a model on, which is why `target_class` uses the experimental 10 ft level.
+
 ## Cautions
 - **Most positives are trivial.** Where the river is already >= 10 ft at t, persistence predicts the label. The column `positive but not yet flooding` counts the rows that need a real warning; evaluate on those separately.
 - **Do not use the target columns, or anything computed from future rows, as features.** All feature columns use data up to t only.

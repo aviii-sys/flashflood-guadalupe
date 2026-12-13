@@ -137,6 +137,7 @@ def main() -> None:
     ap.add_argument("--out", default="reports/hybrid_h1")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--folds", default="")
+    ap.add_argument("--seeds", default=",".join(map(str, SEEDS)), help="main stage seeds (default 0,1,2)")
     ap.add_argument("--optimizer", choices=dl.OPTIMIZERS, default="adam")
     ap.add_argument("--dropout", type=float, default=None, help="dropout ratio for the Transformer layers and the branch summaries (default: 0.1 and 0, as saved)")
     ap.add_argument("--lr", type=float, default=None, help="base learning rate for every setting (default: each setting's own; try 1e-2 with adagrad)")
@@ -170,7 +171,7 @@ def main() -> None:
         sel = json.load(open(out / "stability_selection.json"))["chosen_setting"]
         cfg = configure(hybrid.SETTINGS[sel])
         log(f"selected setting {sel}: {cfg.as_dict()}")
-        plan = [("hybrid", s) for s in SEEDS] if a.stage == "main" else [("tonly", 0), ("lonly", 0)]
+        plan = [("hybrid", int(s)) for s in a.seeds.split(",")] if a.stage == "main" else [("tonly", 0), ("lonly", 0)]
         for r in S.spec.itertuples():
             if r.fold not in S.fold_list:
                 continue
