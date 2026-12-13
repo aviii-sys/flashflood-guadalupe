@@ -1,0 +1,13 @@
+definition,horizon,events,storm_clusters,hybrid_lead30_mean,hybrid_lead30_min,hybrid_lead30_max,hybrid_false_alarm_episodes_mean,hybrid_early_hits_mean,best_baseline,best_baseline_lead30,best_baseline_false_alarm_episodes,hybrid_minus_best_lead30,IMPROVES_30MIN_LEAD (>= +2 events at no more false alarms),descriptive_only_official
+official_action_25ft,15m,6,5,0.0,0,0,0.0,2.3333333333333335,ridge H,0.0,0.0,0.0,False,True
+official_action_25ft,30m,6,5,1.6666666666666667,1,2,0.0,5.0,damped trend,3.0,0.0,-1.3333333333333333,False,True
+official_action_25ft,1h,6,5,3.3333333333333335,3,4,0.6666666666666666,5.0,damped trend,6.0,0.0,-2.6666666666666665,False,True
+official_action_25ft,3h,6,5,2.0,0,3,0.6666666666666666,3.0,damped trend,5.0,3.0,-3.0,False,True
+experimental_stage_10ft,15m,18,14,1.3333333333333333,1,2,0.3333333333333333,13.666666666666666,damped trend,3.0,0.0,-1.6666666666666667,False,False
+experimental_stage_10ft,30m,18,14,7.666666666666667,6,9,1.0,17.0,ridge H,9.0,1.0,-1.333333333333333,False,False
+experimental_stage_10ft,1h,18,14,12.666666666666666,11,14,2.3333333333333335,18.0,ridge H,16.0,2.0,-3.333333333333334,False,False
+experimental_stage_10ft,3h,18,14,15.0,14,16,10.0,16.666666666666668,damped trend,16.0,8.0,-1.0,False,False
+experimental_rise_4ft_3h,15m,25,22,1.6666666666666667,1,3,1.6666666666666667,17.0,ridge H,2.0,2.0,-0.33333333333333326,False,False
+experimental_rise_4ft_3h,30m,25,22,10.666666666666666,10,11,3.6666666666666665,20.0,XGBoost H,12.0,4.0,-1.333333333333334,False,False
+experimental_rise_4ft_3h,1h,25,22,13.666666666666666,12,15,5.0,21.333333333333332,XGBoost H,18.0,7.0,-4.333333333333334,False,False
+experimental_rise_4ft_3h,3h,25,22,4.666666666666667,2,7,4.0,5.666666666666667,damped trend,10.0,8.0,-5.333333333333333,False,False

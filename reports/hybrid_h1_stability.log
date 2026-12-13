@@ -1,0 +1,37 @@
+[13:02:35] === stability, fold 1
+[13:05:27] saved fold1_S0_s0: best epoch 0 val 0.0864 in 171.8s (7 epochs, 118004 params)
+[13:13:11] saved fold1_S1_s0: best epoch 3 val 0.0848 in 464.1s (10 epochs, 118132 params)
+[13:20:24] saved fold1_S2_s0: best epoch 2 val 0.0879 in 432.8s (9 epochs, 118132 params)
+[13:25:04] saved fold1_S3_s0: best epoch 0 val 0.0882 in 279.8s (7 epochs, 54740 params)
+[13:25:04] === stability, fold 2
+[13:42:20] saved fold2_S0_s0: best epoch 20 val 1.2502 in 1035.8s (27 epochs, 118004 params)
+[13:48:43] saved fold2_S1_s0: best epoch 8 val 1.3139 in 382.9s (15 epochs, 118132 params)
+[13:55:05] saved fold2_S2_s0: best epoch 8 val 1.3273 in 382.5s (15 epochs, 118132 params)
+[14:00:48] saved fold2_S3_s0: best epoch 9 val 1.3299 in 342.7s (16 epochs, 54740 params)
+[14:00:48] === stability, fold 3
+[14:17:43] saved fold3_S0_s0: best epoch 38 val 2.7884 in 1015.3s (40 epochs, 118004 params)
+[14:23:37] saved fold3_S1_s0: best epoch 7 val 3.3129 in 353.7s (14 epochs, 118132 params)
+[19:57:49] === stability, fold 1
+[19:57:49] === stability, fold 2
+[19:57:49] === stability, fold 3
+[21:31:07] === stability, fold 1
+[21:31:07] === stability, fold 2
+[21:31:07] === stability, fold 3
+[21:46:22] saved fold3_S2_s0: best epoch 29 val 2.8242 in 914.2s (36 epochs, 118132 params)
+[21:54:06] saved fold3_S3_s0: best epoch 15 val 2.9948 in 464.3s (22 epochs, 54740 params)
+[21:54:06] === stability, fold 4
+[21:59:23] saved fold4_S0_s0: best epoch 6 val 0.3740 in 317.0s (13 epochs, 118004 params)
+[22:10:07] saved fold4_S1_s0: best epoch 19 val 0.3507 in 643.3s (26 epochs, 118132 params)
+[22:18:49] saved fold4_S2_s0: best epoch 14 val 0.3565 in 521.9s (21 epochs, 118132 params)
+[22:27:45] saved fold4_S3_s0: best epoch 19 val 0.3397 in 536.6s (26 epochs, 54740 params)
+[22:27:45] === stability, fold 5
+[22:39:33] saved fold5_S0_s0: best epoch 22 val 0.2855 in 708.0s (29 epochs, 118004 params)
+[22:46:41] saved fold5_S1_s0: best epoch 10 val 0.2849 in 427.7s (17 epochs, 118132 params)
+[22:53:48] saved fold5_S2_s0: best epoch 10 val 0.3055 in 427.2s (17 epochs, 118132 params)
+[22:59:25] saved fold5_S3_s0: best epoch 9 val 0.2902 in 337.2s (16 epochs, 54740 params)
+[22:59:25] === stability, fold 6
+[23:07:19] saved fold6_S0_s0: best epoch 13 val 0.1976 in 473.7s (20 epochs, 118004 params)
+[23:15:23] saved fold6_S1_s0: best epoch 13 val 0.1921 in 484.1s (20 epochs, 118132 params)
+[23:25:31] saved fold6_S2_s0: best epoch 18 val 0.2090 in 607.4s (25 epochs, 118132 params)
+[23:32:15] saved fold6_S3_s0: best epoch 13 val 0.1931 in 404.7s (20 epochs, 54740 params)
+[23:32:15] stage done

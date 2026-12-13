@@ -1,0 +1,9 @@
+window,partition,start,end
+august_2021,training,2021-08-01T06:00Z,2021-08-05T20:45Z
+october_2021,training,2021-10-12T06:00Z,2021-10-15T20:45Z
+june_2024,validation,2024-05-29T06:00Z,2024-06-05T20:45Z
+july_2024,test,2024-07-20T06:00Z,2024-07-29T20:45Z
+november_2024,test,2024-11-01T06:00Z,2024-11-10T20:45Z
+july_2025_case,prior_reviewed,2025-07-04T06:00Z,2025-07-09T20:45Z
+june_2026_case,prior_reviewed,2026-06-13T06:00Z,2026-06-18T20:45Z
+july_2026_case,prior_reviewed,2026-07-13T06:00Z,2026-07-18T20:45Z

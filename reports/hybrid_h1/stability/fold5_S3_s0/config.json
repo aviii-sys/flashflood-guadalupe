@@ -1,0 +1,76 @@
+{
+  "experiment": "E23 H1 stability",
+  "fold": 5,
+  "kind": "hybrid",
+  "setting": {
+    "name": "S3",
+    "d_model": 32,
+    "n_heads": 4,
+    "n_layers": 2,
+    "ff_mult": 2,
+    "dropout": 0.1,
+    "norm_first": true,
+    "lstm_hidden": 64,
+    "short_steps": 24,
+    "lr": 0.001,
+    "warmup_steps": 300
+  },
+  "seed": 0,
+  "n_params": 54740,
+  "optimizer": "adam",
+  "batch": 512,
+  "grad_clip": 1.0,
+  "max_epochs": 40,
+  "patience": 6,
+  "rows_per_epoch": 120000,
+  "epochs_run": 16,
+  "best_epoch": 9,
+  "best_val_scaled_loss": 0.29016004747437146,
+  "final_val_loss": 0.3344202289913412,
+  "train_seconds": 337.2,
+  "min_history_steps_for_training_rows": 288,
+  "norm_stats_fit_on_fold_train_only": {
+    "c1": [
+      0.030179936438798904,
+      0.42885226011276245
+    ],
+    "c2": [
+      -0.005205192603170872,
+      0.20937354862689972
+    ],
+    "cur": [
+      2.40352201461792,
+      1.2261338233947754
+    ]
+  },
+  "sigma_ft": {
+    "15m": 0.03005151078104973,
+    "30m": 0.0557599700987339,
+    "1h": 0.10562411695718765,
+    "3h": 0.26958706974983215
+  },
+  "rows": {
+    "train": 356053,
+    "val": 69842,
+    "test": 157447
+  },
+  "boundaries": {
+    "train_start": "2007-10-02 05:00:00+00:00",
+    "train_end": "2017-12-29 04:03:35.999999992+00:00",
+    "val_start": "2017-12-30 07:18:35.999999992+00:00",
+    "val_end": "2019-12-30 20:45:00+00:00",
+    "test_start": "2020-01-01 00:00:00+00:00",
+    "test_end": "2024-12-31 23:45:00+00:00"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "device": "mps",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1"
+  },
+  "checkpoint_sha256": "6aa19f5b4365a3506fcf69f91b36583a86453eadee3272a2d3bec9d30d5efb77",
+  "predictions_sha256": "266d5549214a479c26bac476330a688af5e99bd96ad94016991edbf0ba8a3ed1",
+  "quick": false
+}

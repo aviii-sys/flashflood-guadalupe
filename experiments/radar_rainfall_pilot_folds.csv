@@ -1,0 +1,2 @@
+fold,train_start,train_end,val_start,val_end,test_start,test_end
+1,2021-10-12T06:00Z,2021-10-15T23:45Z,2025-06-11T06:00Z,2025-06-14T00:00Z,2025-07-04T06:00Z,2025-07-09T20:45Z

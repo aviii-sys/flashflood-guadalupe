@@ -1,0 +1,95 @@
+{
+  "protocol": "docs/TABULAR_FLOOD_PROTOCOL.md",
+  "note": "Side experiment E24; not part of the USGS 08167500 flash-flood study. Exploratory.",
+  "holdout_rows": 111795,
+  "bootstrap_resamples": 2000,
+  "hybrid_vs": {
+    "mean": {
+      "delta_rmse": -0.03248505512741104,
+      "ci": [
+        -0.03271922186610854,
+        -0.03226147337917788
+      ],
+      "relative_change_pct": -63.40967670588022,
+      "all_3_seeds_better": true,
+      "verdict": "better (material, >=1%)"
+    },
+    "sum_linear": {
+      "delta_rmse": -0.0012890893804032508,
+      "ci": [
+        -0.0013404612103857134,
+        -0.0012378512612266745
+      ],
+      "relative_change_pct": -6.434356555240944,
+      "all_3_seeds_better": true,
+      "verdict": "better (material, >=1%)"
+    },
+    "ols": {
+      "delta_rmse": -0.0012889307077325052,
+      "ci": [
+        -0.001340251125263835,
+        -0.0012374285561518221
+      ],
+      "relative_change_pct": -6.433615511109012,
+      "all_3_seeds_better": true,
+      "verdict": "better (material, >=1%)"
+    },
+    "xgboost": {
+      "delta_rmse": -0.0015733100007499189,
+      "ci": [
+        -0.0016212637656777946,
+        -0.0015243557872476879
+      ],
+      "relative_change_pct": -7.7431654119182385,
+      "all_3_seeds_better": true,
+      "verdict": "better (material, >=1%)"
+    },
+    "mlp": {
+      "delta_rmse": -0.00010686697035534182,
+      "ci": [
+        -0.00012470586934684177,
+        -8.784763531227927e-05
+      ],
+      "relative_change_pct": -0.5668658706371702,
+      "all_3_seeds_better": true,
+      "verdict": "better (small, <1%)"
+    },
+    "tonly": {
+      "delta_rmse": -7.12098048509871e-06,
+      "ci": [
+        -1.6584937100077006e-05,
+        1.602210440905436e-06
+      ],
+      "relative_change_pct": -0.0379734915984968,
+      "all_3_seeds_better": false,
+      "verdict": "not distinguishable"
+    },
+    "lonly": {
+      "delta_rmse": -0.00011411337946683892,
+      "ci": [
+        -0.00013083672350785517,
+        -9.806017708145358e-05
+      ],
+      "relative_change_pct": -0.6050711948149424,
+      "all_3_seeds_better": false,
+      "verdict": "not better (seeds inconsistent)"
+    },
+    "hybrid_perm": {
+      "delta_rmse": 5.748341397170814e-06,
+      "ci": [
+        -2.6904193811049144e-06,
+        1.4066881782691986e-05
+      ],
+      "relative_change_pct": 0.030674778526604773,
+      "all_3_seeds_better": false,
+      "verdict": "not distinguishable"
+    }
+  },
+  "test_predictions": {
+    "rows": 745305,
+    "min": 0.3251123197946373,
+    "max": 0.7225865510071842,
+    "mean": 0.5047258288560417,
+    "corr_with_ols_test_prediction": 0.9901434468078129
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "mean": {
+    "value": 0.504492713273984
+  },
+  "sum_linear": {
+    "intercept": -0.05317854217428186,
+    "slope": 0.005645044298169971
+  },
+  "ols": {
+    "intercept": -0.05319371762886527,
+    "coef": {
+      "MonsoonIntensity": 0.005610805884661949,
+      "TopographyDrainage": 0.00564394337748177,
+      "RiverManagement": 0.005669463331090248,
+      "Deforestation": 0.005676424073296804,
+      "Urbanization": 0.005656084292652358,
+      "ClimateChange": 0.005663945707567961,
+      "DamsQuality": 0.005656421302300073,
+      "Siltation": 0.005641429641690561,
+      "AgriculturalPractices": 0.005642173520471388,
+      "Encroachments": 0.005653055530578464,
+      "IneffectiveDisasterPreparedness": 0.005633459558085445,
+      "DrainageSystems": 0.005633849826397997,
+      "CoastalVulnerability": 0.005666203582530857,
+      "Landslides": 0.005638969204310382,
+      "Watersheds": 0.005644246600503726,
+      "DeterioratingInfrastructure": 0.005608977877581511,
+      "PopulationScore": 0.005677778278103846,
+      "WetlandLoss": 0.005631976053549058,
+      "InadequatePlanning": 0.005609171228978581,
+      "PoliticalFactors": 0.005645317699414701
+    }
+  },
+  "xgboost": {
+    "best_iteration": 1999,
+    "seconds": 17.4,
+    "params": {
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "tree_method": "hist",
+      "early_stopping_rounds": 50,
+      "n_estimators_max": 2000
+    }
+  }
+}

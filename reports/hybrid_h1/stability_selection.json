@@ -1,0 +1,38 @@
+{
+  "chosen_setting": "S0",
+  "rule": "lowest geometric-mean ratio of best validation scaled loss to S0 over 6 folds (seed 0); S0 kept unless ratio <= 0.99",
+  "summary": [
+    {
+      "setting": "S0",
+      "folds": 6,
+      "geo_mean_ratio_to_S0": 1.0,
+      "median_best_epoch": 16.5,
+      "min_best_epoch": 0,
+      "mean_seconds": 620.26667
+    },
+    {
+      "setting": "S1",
+      "folds": 6,
+      "geo_mean_ratio_to_S0": 1.01811,
+      "median_best_epoch": 9.0,
+      "min_best_epoch": 3,
+      "mean_seconds": 459.3
+    },
+    {
+      "setting": "S2",
+      "folds": 6,
+      "geo_mean_ratio_to_S0": 1.02781,
+      "median_best_epoch": 12.0,
+      "min_best_epoch": 2,
+      "mean_seconds": 547.66667
+    },
+    {
+      "setting": "S3",
+      "folds": 6,
+      "geo_mean_ratio_to_S0": 1.00848,
+      "median_best_epoch": 11.0,
+      "min_best_epoch": 0,
+      "mean_seconds": 394.21667
+    }
+  ]
+}

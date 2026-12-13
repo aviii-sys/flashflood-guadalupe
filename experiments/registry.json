@@ -1,0 +1,174 @@
+{
+  "test_period_exposed": true,
+  "confirmatory_results": [],
+  "entries": [
+    {
+      "id": "E0",
+      "what": "Phase 0 data audit, event catalogue, thresholds",
+      "where": "`reports/phase0/`",
+      "protocol": "`PHASE0_REPORT.md`",
+      "status": "primary evidence (data), with documented addendum"
+    },
+    {
+      "id": "E1",
+      "what": "Phase 1A ORIGINAL run (strict rolling features, no not-evaluable rule)",
+      "where": "`reports/phase1a_original_strict/`",
+      "protocol": "`docs/PHASE1A_PROTOCOL.md`",
+      "status": "archived (defect, deviation 3); reproduced exactly from `--legacy`"
+    },
+    {
+      "id": "E2",
+      "what": "Phase 1A CORRECTED run",
+      "where": "`reports/phase1a/`",
+      "protocol": "`docs/PHASE1A_PROTOCOL.md`",
+      "status": "exploratory (post-hoc correction after seeing test output)"
+    },
+    {
+      "id": "E3",
+      "what": "Phase 1B classical: persistence, trend, ridge H (lambda 0), XGBoost H (lambda 0)",
+      "where": "`reports/phase1b/`, frozen predictions `reports/phase1b/frozen/`",
+      "protocol": "`docs/PHASE1B_PROTOCOL.md`",
+      "status": "**primary classical comparators** (exploratory test numbers)"
+    },
+    {
+      "id": "E4",
+      "what": "Phase 1B damped trend v2 (window 15 min, phi 1.0/0.75/0.75/0.25)",
+      "where": "same",
+      "protocol": "same",
+      "status": "**primary classical comparator**"
+    },
+    {
+      "id": "E5",
+      "what": "Phase 1B H2 features, sample weighting (ridge_B, xgb_B, lambda ridge 0, XGB 10)",
+      "where": "same (models `ridge_B`, `xgb_B`; tables A, B)",
+      "protocol": "same",
+      "status": "**archived** (no improvement under the evaluation rule)"
+    },
+    {
+      "id": "E6",
+      "what": "Phase 1B ERA5 and gauge rainfall feature sets (H2+R, H2+G, H2+R+G)",
+      "where": "same (table A)",
+      "protocol": "same",
+      "status": "archived (no improvement under the 5% rule)"
+    },
+    {
+      "id": "E7",
+      "what": "Phase 1B fixed-rule detection",
+      "where": "`reports/phase1b/tables/F_*`",
+      "protocol": "same",
+      "status": "exploratory"
+    },
+    {
+      "id": "E8",
+      "what": "Phase 1B probability detection with validation-F2 thresholds",
+      "where": "`reports/phase1b/tables/G_*`",
+      "protocol": "same",
+      "status": "**archived exploratory** (low thresholds, heavy false alarms; superseded by a future false-alarm-constrained experiment)"
+    },
+    {
+      "id": "E9",
+      "what": "Gauge-based daily basin rainfall product",
+      "where": "`data/processed/gauge_basin_daily.csv`, `reports/gauge_rainfall/`",
+      "protocol": "README",
+      "status": "primary rainfall product for controlled comparisons; NLDAS-2 = future extension (needs Earthdata)"
+    },
+    {
+      "id": "E10",
+      "what": "1998-2007 discharge-only dataset",
+      "where": "`data/processed/discharge_1998_2007_15min.csv.gz`, `reports/discharge_pre2007/`",
+      "protocol": "README",
+      "status": "separate; forecasting deferred until the stage deep baselines and the hybrid are evaluated"
+    },
+    {
+      "id": "E11",
+      "what": "Phase 1C deep regression baselines (LSTM, GRU, Transformer; 24 h; shared encoder, 4 heads; hydrology only; hidden size 64 chosen for all three on validation; 5 seeds each)",
+      "where": "`reports/phase1c/` (runs, configs, checkpoints with SHA-256 in `runs/manifest.json`, tables, figures), report `reports/PHASE1C_REPORT.md`",
+      "protocol": "`docs/PHASE1C_DL_PROTOCOL.md`",
+      "status": "primary deep baselines; test exploratory; trained 2026-11-22"
+    },
+    {
+      "id": "E12",
+      "what": "Phase 1C post-hoc comparison of deep models against ridge H and damped trend",
+      "where": "`reports/phase1c/tables/C2b_posthoc_vs_ridge_and_trend.csv`",
+      "protocol": "protocol deviation 3 of Phase 1C",
+      "status": "exploratory, post-hoc (not pre-registered)"
+    },
+    {
+      "id": "E14",
+      "what": "**Phase 1D** six-fold expanding-window blocked chronological CV: GRU and LSTM (Phase 1C configuration, hidden 64, seed 0, 6 trainings each) plus persistence, damped trend, ridge H, XGBoost H under the same folds",
+      "where": "`reports/phase1d/` (fold spec, event-to-fold mapping, runs with SHA-256 manifest, OOF predictions `oof_predictions.csv.gz`, tables, figures), report `reports/PHASE1D_REPORT.md`",
+      "protocol": "`docs/PHASE1D_PROTOCOL.md`",
+      "status": "primary out-of-sample evidence so far; RETROSPECTIVE, not untouched validation; run 2026-11-22"
+    },
+    {
+      "id": "E15",
+      "what": "Planned, not run: Phase 1F (bounded Transformer instability diagnostic), hybrid Transformer-LSTM, shared-vs-independent heads, gauge side input, probability head / false-alarm-capped detection, discharge forecasting, warning-category calibration, dashboard",
+      "where": "not run",
+      "protocol": "`docs/PHASE1C_DL_PROTOCOL.md` section 7 and the Phase 1D review instructions",
+      "status": "planned; awaiting review of Phase 1E and the upstream-input assessment"
+    },
+    {
+      "id": "E16",
+      "what": "**Phase 1E** GRU input window 24 h vs 72 h on the six Phase 1D folds, matched seeds 0-2 (36 trainings)",
+      "where": "`reports/phase1e/` (runs with SHA-256 manifest, tables, figures, `decision.json`), report `reports/PHASE1E_REPORT.md`",
+      "protocol": "`docs/PHASE1E_PROTOCOL.md`",
+      "status": "evaluated 2026-11-22; RETROSPECTIVE blocked CV, exploratory; pre-registered decision rule applied: 72 h NOT adopted, 24 h retained (0 of 4 horizons consistently better in flood windows; 72 h slightly worse on all rows at 15 min to 1 h); report `reports/PHASE1E_REPORT.md`"
+    },
+    {
+      "id": "E17",
+      "what": "Upstream-input data-availability and feasibility assessment (descriptive, no model): upstream gauge lead times, sensitivity, river distance, gauge audit, radar archive checks",
+      "where": "`docs/UPSTREAM_INPUT_FEASIBILITY.md`, `docs/GUIDE_BRIEF.md`, `reports/upstream_feasibility/` (tables, figures; `FIRST_RUN_INVALID_*` kept as evidence of two bugs fixed in v2), `data/raw/upstream/`",
+      "protocol": "section 0 of the feasibility document",
+      "status": "descriptive; v2 timing with a v3 alternative; range reported because multi-pulse storms are ambiguous"
+    },
+    {
+      "id": "E18",
+      "what": "Phase 1E addendum: onset-timing comparison of the saved GRU 24 h and 72 h out-of-fold predictions (post-hoc diagnostic; level-arrival lead and lag, pre-onset anticipation, issue time of the first forecast of half the rise, fixed-rule alarm leads)",
+      "where": "`reports/phase1e_onset/` (tables O0-O8, figures figO1-figO4), report `reports/PHASE1E_ONSET_TIMING.md`, code `src/flashflood/onset.py`, `scripts/run_onset_timing.py`, tests `tests/test_onset.py`",
+      "protocol": "`docs/PHASE1E_ONSET_PROTOCOL.md` (written before the analysis; deviation 1 logged)",
+      "status": "done 2026-11-22; no retraining; reproduces Phase 1E E6 detection counts exactly; result: no evidence that 72 h changes response behaviour; neither window anticipates the rise (no forecast of half the rise before onset in any of 18 events); 3 h lag median 2.0-2.5 h; exploratory, post-hoc"
+    },
+    {
+      "id": "E19",
+      "what": "Stage 1 historical-replay dashboard from the saved out-of-fold predictions (18 events, 4 horizons, GRU / LSTM / ridge / damped trend plus persistence, XGBoost, GRU 72 h); not live, no warning categories",
+      "where": "`dashboard/replay/` (`index.html` built file, `template.html`, `README.md`, `screenshots/`), code `src/flashflood/replay.py`, `scripts/build_replay_dashboard.py`, tests `tests/test_replay.py`",
+      "protocol": "none (presentation layer; requirements in the approval message; assumptions in `dashboard/replay/README.md`)",
+      "status": "built and verified 2026-11-22; every curve and metric traceable to saved predictions (metrics reproduce D4 and E1 within 0.002 ft); exploratory retrospective replay only"
+    },
+    {
+      "id": "E20",
+      "what": "Upstream-input research protocol for the research guide: four controlled configurations (A hydrology-only, B + upstream rainfall, C + upstream gauges, D + both), event classification, leakage safeguards, decision rule, 15 guide questions; DOCUMENTATION ONLY (no upstream-input experiment run)",
+      "where": "`docs/UPSTREAM_INPUT_PROTOCOL.md`; supporting descriptive tables `reports/upstream_protocol_support/` (S1-S8), `scripts/build_upstream_protocol_support.py`, `tests/test_upstream_protocol_support.py`; re-queried gauge series `data/raw/upstream/iv_requery/`",
+      "protocol": "itself (DRAFT FOR RESEARCH-GUIDE REVIEW, not approved)",
+      "status": "written 2026-11-22; awaiting the guide's decisions (section 6); classes: 6 upstream-led / 6 local-or-downstream-led / 6 ambiguous of 18 events; found 5-minute gauge stamps and 4 failed downloads in the earlier feasibility cache (no class changes); no training or evaluation done"
+    },
+    {
+      "id": "E21",
+      "what": "First faculty evaluation pack: audit of actual progress, PROPOSED three-stage academic roadmap (university requirements not documented), faculty evaluation dashboard built from the saved result tables, presentation structure, demonstrations and likely Q&A. Presentation layer only: no new experiment, model or result.",
+      "where": "`dashboard/evaluation/` (`index.html` built file, `template.html`, `README.md`, `screenshots/`, optional `browser_check/`), `docs/FACULTY_EVALUATION_PREP.md`, code `scripts/build_evaluation_dashboard.py`, tests `tests/test_evaluation_dashboard.py`",
+      "protocol": "none (presentation layer; assumptions in `dashboard/evaluation/README.md`)",
+      "status": "built and verified 2026-11-23 (13 tests; 1,763 displayed values compared with the source tables in a browser run); every displayed number traceable to a saved table; roadmap is a proposal pending faculty confirmation; the hybrid is shown as proposed, not implemented"
+    },
+    {
+      "id": "E22",
+      "what": "H0: warning-lead evaluation of the EXISTING saved baselines (events with an early alarm of at least 30 min before the flood criterion, false alarms per year); frozen numbers the hybrid must beat. No training.",
+      "where": "`reports/hybrid_h0/` (tables H0_1..H0_5b, `baseline_leadtime.json`), code `src/flashflood/{oof,leadtime}.py`, `scripts/run_h0_leadtime.py`, tests `tests/test_hybrid.py`",
+      "protocol": "`docs/HYBRID_PLAN_30MIN_LEAD.md` section 4 (stage H0); `docs/HYBRID_H1_PROTOCOL.md`",
+      "status": "done 2026-11-23; reproduces all 72 Phase 1D detection rows exactly; five events (two official floods) are reached by no baseline with a 30-minute lead; exploratory"
+    },
+    {
+      "id": "E23",
+      "what": "H1: stage-only hybrid Transformer+LSTM (Transformer on 24 h, LSTM on the last 6 h) on the six Phase 1D folds, 4 bounded stability settings chosen on validation only, 3 seeds, single-branch ablations; compared with matched GRU 24 h, ridge, damped trend, XGBoost, LSTM",
+      "where": "`reports/hybrid_h1/` (stability, runs with SHA-256 manifest, tables, figures, `decision.json`), report `reports/HYBRID_H1_REPORT.md`, code `src/flashflood/hybrid.py`, `scripts/run_hybrid_h1.py`, `scripts/eval_hybrid_h1.py`",
+      "protocol": "`docs/HYBRID_H1_PROTOCOL.md` (fixed before training)",
+      "status": "done 2026-12-11, exploratory (all 54 runs; stopped twice and resumed at the owner's request, deviations 3-6): setting S0; H1a NOT met (flood-window 1 h RMSE hybrid 1.213 ft vs ridge 1.111, GRU 1.199; 0 of 4 consistent cells); H1b NOT met (0 of 12 cells ahead of the best baseline); stop rule applies: no further stage-only hybrid tuning"
+    },
+    {
+      "id": "E24",
+      "what": "SIDE EXPERIMENT, not part of the USGS 08167500 flash-flood study: hybrid Transformer+LSTM (features as tokens) on the owner-supplied tabular flood-probability CSVs in archive/ (no time axis); baselines mean, sum-only linear, OLS, XGBoost, MLP; ablations Transformer-only, LSTM-only, hybrid with permuted column order; 3 seeds",
+      "where": "`reports/tabular_flood/` (baselines, deep runs, tables, figures, `decision.json`, `test_predictions_hybrid.csv`), report `reports/TABULAR_FLOOD_REPORT.md`, code `src/flashflood/tabular_data.py`, `src/flashflood/tabular_hybrid.py`, `scripts/run_tabular_baselines.py`, `scripts/run_tabular_deep.py`, `scripts/eval_tabular_flood.py`, `scripts/run_tabular_xgb_posthoc.py`",
+      "protocol": "`docs/TABULAR_FLOOD_PROTOCOL.md` (fixed before fitting)",
+      "status": "done 2026-12-10, exploratory: holdout R2 hybrid 0.866 vs OLS 0.847 (-6.4% RMSE, material) and XGBoost 0.843; but not distinguishable from Transformer-only or from the permuted-column control, small (<1%) over MLP; on flood.csv every deep model (hybrid worst, R2 0.907) is worse than linear (0.932). Says nothing about the river project."
+    }
+  ]
+}

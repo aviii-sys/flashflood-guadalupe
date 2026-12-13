@@ -1,0 +1,2 @@
+fold,train_start,train_end,val_start,val_end,test_start,test_end
+1,2015-04-01T00:00Z,2015-11-30T23:45Z,2016-04-01T00:00Z,2016-11-30T23:45Z,2018-04-01T00:00Z,2018-11-30T20:45Z
