@@ -22,7 +22,6 @@ const fs = require('fs');
   }
   out.strip = await rows('#stripT');
   out.milestones = await p.$$eval('#milestones .card', els => els.map(e => ({ title: e.querySelector('h3').textContent, text: e.querySelector('p').textContent, chips: [...e.querySelectorAll('.chip')].map(c => c.textContent) })));
-  out.timeline = await p.$$eval('#timeline .phase', els => els.map(e => ({ name: e.querySelector('h3').textContent, chip: e.querySelector('.chip').textContent, note: e.querySelector('.progress-note').textContent, done: e.querySelectorAll('li.done').length, todo: e.querySelectorAll('li.todo').length })));
   out.limits = await p.$$eval('#limCards .card', els => els.map(e => ({ title: e.querySelector('h3').textContent, text: e.querySelector('p').textContent })));
   // navigation: every top-nav link must scroll its section into view and become active
   for (const href of await p.$$eval('#nav a', as => as.map(a => a.getAttribute('href')))) {

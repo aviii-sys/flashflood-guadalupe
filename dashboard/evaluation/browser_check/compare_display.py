@@ -140,15 +140,12 @@ def main(dump_path: str) -> int:
     mp = mp[mp.definition == "experimental_stage_10ft"]
     ok("strip table", len(D["strip"]) - 1 == len(mp) == 20 and [r[0] for r in D["strip"][1:]] == [str(x)[:16] for x in mp.event_start], str(D["strip"][:2]))
 
-    # ---- milestone, roadmap and limitation text
+    # ---- milestone and limitation text
     txt = {m["title"]: m["text"] for m in D["milestones"]}
     ok("milestone data audit", f"{p0['rows_raw']:,} rows" in txt["Data acquisition and audit"] and "99.55%" in txt["Data acquisition and audit"], txt["Data acquisition and audit"][:140])
     ok("milestone window", "36 matched" in txt["Input-window comparison (24 h versus 72 h)"] and f"{slow:.1f} times" in txt["Input-window comparison (24 h versus 72 h)"])
     ok("milestone upstream", "6 are upstream-led (5 storms), 6 local-or-downstream-led and 6 ambiguous" in txt["Upstream gauge feasibility and research protocol"] and f"{up.min():g} to {up.max():g} h" in txt["Upstream gauge feasibility and research protocol"])
     ok("milestone onset", f"{lag50:g} h" in txt["Onset-timing analysis"])
-    tl = {t["name"]: t for t in D["timeline"]}
-    ok("roadmap counts", (tl["First evaluation"]["done"], tl["First evaluation"]["todo"]) == (11, 0) and (tl["Second evaluation"]["done"], tl["Third evaluation"]["done"]) == (0, 0) and "11 of 11" in tl["First evaluation"]["note"] and "0 of 5" in tl["Second evaluation"]["note"] and "0 of 4" in tl["Third evaluation"]["note"], str(tl))
-    ok("roadmap labels", tl["First evaluation"]["chip"].startswith("Current") and tl["Second evaluation"]["chip"] == "Proposed" and tl["Third evaluation"]["chip"] == "Proposed")
     era = re.search(r"\| 2015-05-24 [^|]*\| ([0-9.]+) \| [0-9.]+ \| ([0-9.]+) \|", Path("reports/gauge_rainfall/README.md").read_text())
     pct = round(100 * float(era.group(2)) / float(era.group(1)), 1)
     lim = {l["title"]: l["text"] for l in D["limits"]}
@@ -156,7 +153,7 @@ def main(dump_path: str) -> int:
     ok("limitation power", "0.031" in lim["Limited statistical power"] and "6 upstream-led events from 5 storms" in lim["Limited statistical power"], lim["Limited statistical power"][:140])
 
     # ---- navigation, links, chrome
-    ok("all 9 nav links scroll to their section and become active", len(D["nav"]) == 9 and all(-4 <= n["top"] <= 130 and n["active"] for n in D["nav"]), str(D["nav"]))
+    ok("all 8 nav links scroll to their section and become active", len(D["nav"]) == 8 and all(-4 <= n["top"] <= 130 and n["active"] for n in D["nav"]), str(D["nav"]))
     bad = []
     for href in D["hrefs"]:
         if href.startswith("#") or href.startswith("http"):

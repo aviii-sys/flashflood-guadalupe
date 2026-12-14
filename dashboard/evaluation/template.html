@@ -107,7 +107,7 @@ html.proj .gallery img { height:19rem; }
 @media print { .gallery { grid-template-columns:1fr 1fr; } .gallery figure { break-inside:avoid; } }
 .shots img { width:100%; display:block; border-bottom:1px solid var(--border); } .shots span { display:block; padding:.4rem .6rem; font-style:italic; font-family:var(--serif); }
 .btn { display:inline-block; text-decoration:none; background:var(--ink); color:var(--bg); padding:.5rem 1rem; border-radius:3px; font-weight:500; font-size:.9rem; } .btn:hover { background:var(--accent); color:#fff; }
-#components td { white-space:normal; } .meta a { overflow-wrap:anywhere; }
+.meta a { overflow-wrap:anywhere; }
 code { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.8rem; background:var(--grid); padding:.05rem .3rem; border-radius:2px; }
 footer { margin-top:2rem; padding:1.6rem 0 3rem; color:var(--muted); font-size:.82rem; border-top:1px solid var(--rule); }
 #toTop { position:fixed; right:1rem; bottom:1rem; z-index:45; background:var(--paper); font-size:.78rem; display:none; }
@@ -133,7 +133,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </div></header>
 
 <nav class="top" aria-label="Sections"><div class="wrap" id="nav">
-  <a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#demo">System demo</a><a href="#figures">Figures</a><a href="#limits">Limitations</a><a href="#next">Next steps</a><a href="#evidence">Evidence</a>
+  <a href="#overview">Overview</a><a href="#progress">Progress</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#demo">System demo</a><a href="#figures">Figures</a><a href="#limits">Limitations</a><a href="#next">Next steps</a>
   <span class="sp"></span><button id="projBtn" type="button" aria-pressed="false" title="Larger text for a projector">Projector</button>
 </div></nav>
 
@@ -169,22 +169,15 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
   <div class="card" style="margin-top:.9rem"><h3>Current development status</h3><div class="twocol" id="statusCols"></div></div>
 </section>
 
-<section class="block" id="roadmap" aria-labelledby="h-roadmap">
-  <h2 id="h-roadmap"><span class="letter">B</span>Three-phase academic roadmap</h2>
-  <div class="callout prop"><b>This three-stage structure is a proposal.</b> The university's requirements are not documented anywhere in the project; to be confirmed with the faculty.</div>
-  <div class="timeline" id="timeline"></div>
-  <div class="callout" id="progressBasis"></div>
-</section>
-
 <section class="block" id="progress" aria-labelledby="h-progress">
-  <h2 id="h-progress"><span class="letter">C</span>Research progress</h2>
+  <h2 id="h-progress"><span class="letter">B</span>Research progress</h2>
   <p class="lead">Each milestone shows task status and evidence strength.</p>
   <div class="legend"><span><i style="background:var(--done)"></i>Task status</span><span><i style="background:var(--ink2)"></i>Evidence strength</span><span>Confirmatory (untouched-test) results: none exist yet</span></div>
   <div class="grid g3" id="milestones"></div>
 </section>
 
 <section class="block" id="models" aria-labelledby="h-models">
-  <h2 id="h-models"><span class="letter">D</span>Model comparison</h2>
+  <h2 id="h-models"><span class="letter">C</span>Model comparison</h2>
   <p class="lead">Forecast error (RMSE, ft; lower is better), ordinary conditions versus flood windows.</p>
   <div class="controls">
     <div class="ctl"><span class="lab" id="lEv">Evidence set</span><div class="seg" role="radiogroup" aria-labelledby="lEv" id="segEv"></div></div>
@@ -201,7 +194,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </section>
 
 <section class="block" id="findings" aria-labelledby="h-findings">
-  <h2 id="h-findings"><span class="letter">E</span>Important research findings</h2>
+  <h2 id="h-findings"><span class="letter">D</span>Important research findings</h2>
   <p class="lead">All results are exploratory.</p>
   <div class="figcard" id="f1"><h3>1. Why do simple baselines remain competitive?</h3><div class="answer" id="f1a"></div><div class="legend" id="f1l"></div><svg class="chart" id="f1c" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="f1t"></div></details><p class="not" id="f1n"></p></div>
   <div class="figcard" id="f2"><h3>2. Why have neural networks not shown a reliable advantage?</h3><div class="answer" id="f2a"></div><div class="legend" id="f2l"></div><div class="twocol"><div><svg class="chart" id="f2c" role="img"></svg></div><div><svg class="chart" id="f2d" role="img"></svg></div></div><details><summary>Data table</summary><div class="scroll" id="f2t"></div></details><p class="not" id="f2n"></p></div>
@@ -211,38 +204,29 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </section>
 
 <section class="block" id="demo" aria-labelledby="h-demo">
-  <h2 id="h-demo"><span class="letter">F</span>Existing system demonstration</h2>
+  <h2 id="h-demo"><span class="letter">E</span>Existing system demonstration</h2>
   <div class="card"><h3>Historical-replay dashboard</h3><p>Offline viewer of the saved out-of-fold forecasts for the 18 evaluated floods: observed versus predicted stage, four horizons, error metrics. Retrospective, not live.</p>
     <p class="noprint"><a class="btn" id="replayBtn" href="../replay/index.html" target="_blank" rel="noopener">Open the historical-replay dashboard</a></p><div class="shots" id="shots"></div></div>
-  <div class="grid g2" style="margin-top:.9rem"><div class="card"><h3>Implemented components</h3><div class="wide" id="components"></div></div><div class="card"><h3>Not implemented (proposed work only)</h3><ul class="plain" id="notImpl"></ul></div></div>
 </section>
 
 <section class="block" id="figures" aria-labelledby="h-figures">
-  <h2 id="h-figures"><span class="letter">G</span>Result figures</h2>
+  <h2 id="h-figures"><span class="letter">F</span>Result figures</h2>
   <p class="lead">Saved figures from the reports. Select one to enlarge.</p>
   <div id="gallery"></div>
 </section>
 
 <section class="block" id="limits" aria-labelledby="h-limits">
-  <h2 id="h-limits"><span class="letter">H</span>Challenges and limitations</h2>
+  <h2 id="h-limits"><span class="letter">G</span>Challenges and limitations</h2>
   <div class="grid g3" id="limCards"></div>
-  <div class="figcard" style="margin-top:1rem"><h3>The flood record is short: every event at or above 10 ft since 2007</h3><div class="legend" id="stripL"></div><svg class="chart" id="stripC" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="stripT"></div></details><p class="not">Two 2010 events fall in the initial training segment and are not evaluated.</p></div>
+  <div class="figcard" style="margin-top:1rem"><h3>Every flood event of 10 ft or more since 2007</h3><div class="legend" id="stripL"></div><svg class="chart" id="stripC" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="stripT"></div></details><p class="not">Two 2010 events fall in the initial training segment and are not evaluated.</p></div>
 </section>
 
 <section class="block" id="next" aria-labelledby="h-next">
-  <h2 id="h-next"><span class="letter">I</span>Next steps</h2>
+  <h2 id="h-next"><span class="letter">H</span>Next steps</h2>
   <p class="lead">Proposed; subject to the research guide's and faculty's approval.</p>
   <div class="callout prop">The stage-only hybrid <b>did not beat the baselines</b>, so no further tuning on the same inputs. A hybrid with upstream inputs follows only if those inputs help.</div>
   <div class="grid g3" id="nextCards"></div>
   <div class="card" style="margin-top:.9rem"><h3>Why the next step is new inputs, not a bigger model</h3><p id="whyBefore"></p></div>
-</section>
-
-<section class="block" id="evidence" aria-labelledby="h-evidence">
-  <h2 id="h-evidence"><span class="letter">J</span>Evidence and verification</h2>
-  <p class="lead">Every number comes from a saved result table, listed below with its source.</p>
-  <div class="card"><h3>How to verify</h3><ul class="plain"><li>Rebuild from the tables: <code>PYTHONPATH=src .venv/bin/python scripts/build_evaluation_dashboard.py</code></li><li>Run the tests: <code>.venv/bin/python -m pytest -q</code> (<span id="testLine"></span>)</li></ul></div>
-  <details><summary>Facts used in the text (value, source file, how it was derived)</summary><div class="scroll" id="factTable" style="margin-top:.4rem"></div></details>
-  <details><summary>Source files with SHA-256</summary><div class="scroll" id="srcTable" style="margin-top:.4rem"></div></details>
 </section>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
@@ -316,15 +300,7 @@ function renderStatic() {
   $('#glance').innerHTML = stats.map(([n, l]) => `<div class="stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('');
   const done = ['Data audit and event catalogue', 'Leakage-safe preprocessing and evaluation framework', 'Persistence, damped trend, ridge and XGBoost baselines', 'LSTM, GRU and Transformer baselines', 'Six-fold chronological cross-validation', '24 h versus 72 h input-window experiment', 'Upstream gauge feasibility study and research protocol (draft)', 'Onset-timing analysis', 'Historical-replay dashboard', 'Stage-only hybrid Transformer-LSTM trained and evaluated (did not beat the baselines)'];
   $('#statusCols').innerHTML = `<div><h3 style="margin-bottom:.3rem"><span class="chip done">Implemented and evidenced</span></h3><ul class="plain">${done.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div><div><h3 style="margin-bottom:.3rem"><span class="chip prop">Not done (no result yet)</span></h3><ul class="plain">${D.demo.not_implemented.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p class="meta">Awaiting the research guide: the upstream-input protocol (15 decisions).</p></div>`;
-  $('#timeline').innerHTML = D.roadmap.map(p => { const done = p.deliverables.filter(d => d.done).length, n = p.deliverables.length, cur = p.status === 'Current';
-    return `<div class="phase ${cur ? 'current' : 'proposed'}"><span class="chip ${cur ? 'done' : 'prop'}">${cur ? 'Current: this evaluation' : 'Proposed'}</span><h3>${esc(p.name)}</h3><div class="theme">${esc(p.theme)}</div>
-    <h4>Objectives</h4><ul class="plain">${p.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
-    <h4>${cur ? 'Deliverables (with evidence)' : 'Planned deliverables'}</h4><ul class="check">${p.deliverables.map(d => `<li class="${d.done ? 'done' : 'todo'}"><span class="box" aria-hidden="true">${d.done ? '✓' : ''}</span><span>${esc(d.t)}${d.e ? ' ' + link(d.e) : ''}<span class="chip ${d.done ? 'done' : 'prop'}" style="margin-left:.4rem">${d.done ? 'done' : 'not started'}</span></span></li>`).join('')}</ul>
-    <h4>Demonstration</h4><p>${esc(p.demo)}</p>
-    <div class="progress-note"><b>${done} of ${n}</b> deliverables done.</div></div>`; }).join('');
-  $('#progressBasis').innerHTML = `Counts are listed deliverables with an evidence file, not project percentages. All results so far are exploratory; no confirmatory (untouched-test) result exists yet.`;
   $('#milestones').innerHTML = D.milestones.map(m => `<div class="card ms"><div class="tags"><span class="chip done">${esc(m.task)}</span><span class="chip line">${esc(m.internal)}</span></div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><div class="meta"><b>Evidence strength:</b> ${esc(m.evidence_strength)}</div><div class="ev">${m.evidence.map(linkShort).join('')}</div></div>`).join('');
-  $('#testLine').textContent = `${D.tests.passed} passed, ${D.tests.failed} failed on ${D.tests.ran_at}`;
 }
 
 // ---------------------------------------------------------------- D. model comparison
@@ -458,14 +434,9 @@ function renderRest() {
   $('#shots').innerHTML = D.demo.screenshots.map((p, i) => `<a href="../../${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" src="../../${esc(p)}" alt="Replay dashboard screenshot ${i + 1}"><span>${esc(p.split('/').pop().replace(/^\d+_/, '').replace(/\.png$/, '').replace(/_/g, ' '))}</span></a>`).join('');
   const groups = [...new Set(D.figures.map(f => f.g))];
   $('#gallery').innerHTML = groups.map(g => `<h3>${esc(g)}</h3><div class="gallery">${D.figures.filter(f => f.g === g).map(f => `<figure><a href="../../${esc(f.p)}" target="_blank" rel="noopener"><img loading="lazy" src="../../${esc(f.p)}" alt="${esc(f.t)}"></a><figcaption><b>${esc(f.t)}</b>${esc(f.d)}<br><code>${esc(f.p)}</code></figcaption></figure>`).join('')}</div>`).join('');
-  $('#components').innerHTML = table(['Component', 'What it is', 'Command'], D.demo.components.map(c => [esc(c.t), esc(c.d), `<code>${esc(c.cmd)}</code>`]), [0, 1, 2]);
-  $('#notImpl').innerHTML = D.demo.not_implemented.map(x => `<li>${esc(x)}</li>`).join('');
   $('#limCards').innerHTML = D.limitations.map(l => `<div class="card"><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p><div class="meta">Evidence: ${link(l.e)}</div></div>`).join('');
   $('#nextCards').innerHTML = D.next_steps.map(n => `<div class="card"><h3>${esc(n.phase)}</h3><ul class="plain">${n.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
   $('#whyBefore').innerHTML = `With stage-only inputs, simple baselines match the neural networks and no model anticipates a rise. The upstream-input study tests whether the missing information (upstream rises, rainfall) is the constraint; the central claim may be reframed with the research guide.`;
-  const fr = Object.entries(D.facts).map(([k, v]) => [`<code>${esc(k)}</code>`, esc(typeof v.value === 'number' ? v.value.toLocaleString() : String(v.value)), esc(v.source), esc(v.how)]);
-  $('#factTable').innerHTML = table(['Fact', 'Value', 'Source', 'How derived'], fr, [0, 2, 3]);
-  $('#srcTable').innerHTML = table(['File', 'SHA-256'], Object.entries(D.sources).map(([k, v]) => [esc(k), `<code>${v}</code>`]), [0, 1]);
   $('#foot').innerHTML = `Built ${esc(D.meta.built)} from saved result tables by <code>scripts/build_evaluation_dashboard.py</code>. Exploratory research results; not an operational system.`;
   // strip: events at or above 10 ft by date
   const s = D.strip.map(r => ({...r, t:Date.parse(r.event_start.replace(' ', 'T').replace('+00:00', 'Z'))})), svg = $('#stripC'), W = width(svg), ml = 44, mr = 16, mt = 10, mH = 230, H = mt + mH + 40, t0 = Date.parse('2009-10-01T00:00:00Z'), t1 = Date.parse('2027-02-01T00:00:00Z');

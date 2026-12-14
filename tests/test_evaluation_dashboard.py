@@ -120,8 +120,6 @@ def _local_paths(doc) -> set:
     paths = set()
     for m in doc["milestones"]:
         paths.update(m["evidence"])
-    for p in doc["roadmap"]:
-        paths.update(d["e"] for d in p["deliverables"] if d["e"])
     paths.update(item["e"] for item in doc["limitations"])
     paths.update(doc["demo"]["screenshots"])
     paths.update(f["p"] for f in doc["figures"])
@@ -142,13 +140,8 @@ def test_self_contained_and_no_network_calls():
     assert not re.search(r'(src|href)\s*=\s*["\']https?://', html) and "@import" not in html and "fetch(" not in html and "XMLHttpRequest" not in html
 
 
-def test_roadmap_is_labelled_a_proposal_and_the_hybrid_result_is_reported_as_negative(doc):
+def test_hybrid_result_is_reported_as_negative_and_unimplemented_work_is_listed(doc):
     html = PAGE.read_text().lower()
-    assert "this three-stage structure is a proposal" in html and "not documented anywhere in the project" in html
-    ev = {p["id"]: p for p in doc["roadmap"]}
-    assert ev["ev1"]["status"] == "Current" and ev["ev2"]["status"] == "Proposed" and ev["ev3"]["status"] == "Proposed"
-    assert not any(d["done"] for p in (ev["ev2"], ev["ev3"]) for d in p["deliverables"])
-    assert all(d["done"] and d["e"] and Path(d["e"]).exists() for d in ev["ev1"]["deliverables"])
     ni = " ".join(doc["demo"]["not_implemented"]).lower()
     for item in ("hybrid", "upstream-input experiments", "warning categories", "real-time", "discharge"):
         assert item in ni
