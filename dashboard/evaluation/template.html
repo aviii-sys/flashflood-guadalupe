@@ -97,6 +97,14 @@ td.l, th.l { text-align:left; } .scroll { overflow:auto; max-height:24rem; margi
 .legend { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; font-size:.8rem; color:var(--ink2); margin:.2rem 0 .5rem; } .legend i { display:inline-block; width:.9rem; height:.55rem; margin-right:.35rem; vertical-align:middle; }
 .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:1rem; margin-top:.9rem; }
 .shots a { display:block; border:1px solid var(--border); background:var(--paper); text-decoration:none; color:var(--ink2); font-size:.8rem; } .shots a:hover { border-color:var(--ink2); }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap:1.1rem; margin:.6rem 0 1.4rem; }
+.gallery figure { margin:0; border:1px solid var(--border); background:var(--paper); display:flex; flex-direction:column; }
+.gallery figure a { display:block; background:#fff; border-bottom:1px solid var(--border); } .gallery figure a:hover { outline:2px solid var(--ink2); }
+.gallery img { width:100%; height:15rem; object-fit:contain; display:block; }
+.gallery figcaption { padding:.6rem .8rem .7rem; font-size:.85rem; color:var(--ink2); } .gallery figcaption b { display:block; color:var(--ink); font-size:.92rem; margin-bottom:.2rem; }
+.gallery figcaption code { font-size:.72rem; color:var(--muted); word-break:break-all; }
+html.proj .gallery img { height:19rem; }
+@media print { .gallery { grid-template-columns:1fr 1fr; } .gallery figure { break-inside:avoid; } }
 .shots img { width:100%; display:block; border-bottom:1px solid var(--border); } .shots span { display:block; padding:.4rem .6rem; font-style:italic; font-family:var(--serif); }
 .btn { display:inline-block; text-decoration:none; background:var(--ink); color:var(--bg); padding:.5rem 1rem; border-radius:3px; font-weight:500; font-size:.9rem; } .btn:hover { background:var(--accent); color:#fff; }
 #components td { white-space:normal; } .meta a { overflow-wrap:anywhere; }
@@ -126,7 +134,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </div></header>
 
 <nav class="top" aria-label="Sections"><div class="wrap" id="nav">
-  <a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#demo">System demo</a><a href="#limits">Limitations</a><a href="#next">Next steps</a><a href="#evidence">Evidence</a>
+  <a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#demo">System demo</a><a href="#figures">Figures</a><a href="#limits">Limitations</a><a href="#next">Next steps</a><a href="#evidence">Evidence</a>
   <span class="sp"></span><button id="projBtn" type="button" aria-pressed="false" title="Larger text for a projector">Projector</button>
 </div></nav>
 
@@ -213,15 +221,21 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
   <div class="grid g2" style="margin-top:.9rem"><div class="card"><h3>Implemented components</h3><div class="wide" id="components"></div></div><div class="card"><h3>Not implemented (proposed work only)</h3><ul class="plain" id="notImpl"></ul><p class="meta">These items are shown here so that nothing is mistaken for a completed feature.</p></div></div>
 </section>
 
+<section class="block" id="figures" aria-labelledby="h-figures">
+  <h2 id="h-figures"><span class="letter">G</span>Result figures</h2>
+  <p class="lead">Figures produced by the project's analysis scripts, shown as saved in the reports. Select a figure to open it at full size. All results are exploratory.</p>
+  <div id="gallery"></div>
+</section>
+
 <section class="block" id="limits" aria-labelledby="h-limits">
-  <h2 id="h-limits"><span class="letter">G</span>Challenges and limitations</h2>
+  <h2 id="h-limits"><span class="letter">H</span>Challenges and limitations</h2>
   <p class="lead">The real constraints on what the results can support.</p>
   <div class="grid g3" id="limCards"></div>
   <div class="figcard" style="margin-top:1rem"><h3>The flood record is short: every event at or above 10 ft since 2007</h3><div class="legend" id="stripL"></div><svg class="chart" id="stripC" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="stripT"></div></details><p class="not">Only the evaluated events (filled markers) can be used in out-of-fold tests; two 2010 events lie in the initial training segment. Events from the same storm are not independent.</p></div>
 </section>
 
 <section class="block" id="next" aria-labelledby="h-next">
-  <h2 id="h-next"><span class="letter">H</span>Next steps</h2>
+  <h2 id="h-next"><span class="letter">I</span>Next steps</h2>
   <p class="lead">Proposed work for the second and third evaluations, subject to the research guide's and faculty's approval.</p>
   <div class="callout prop">The stage-only hybrid Transformer&ndash;LSTM <b>has been trained and evaluated and did not beat the baselines</b>. By the pre-registered stop rule there is no further tuning on the same inputs; a hybrid <b>with upstream inputs</b> is proposed only if the upstream study shows those inputs help.</div>
   <div class="grid g3" id="nextCards"></div>
@@ -229,7 +243,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </section>
 
 <section class="block" id="evidence" aria-labelledby="h-evidence">
-  <h2 id="h-evidence"><span class="letter">I</span>Evidence and verification</h2>
+  <h2 id="h-evidence"><span class="letter">J</span>Evidence and verification</h2>
   <p class="lead">Numbers in the charts and tables are read from saved result tables; numbers in the text come from the facts table below, each with its source file. This section lists them and how to re-check them.</p>
   <div class="card"><h3>How to verify</h3><ul class="plain"><li>Rebuild from the tables: <code>PYTHONPATH=src .venv/bin/python scripts/build_evaluation_dashboard.py</code></li><li>Run the tests: <code>.venv/bin/python -m pytest -q</code> (<span id="testLine"></span>)</li><li>Every displayed metric can be compared with the CSV named in the tables below.</li></ul></div>
   <details open><summary>Facts used in the text (value, source file, how it was derived)</summary><div class="scroll" id="factTable" style="margin-top:.4rem"></div></details>
@@ -447,6 +461,8 @@ function renderFindings() {
 // ---------------------------------------------------------------- F, G, H, I
 function renderRest() {
   $('#shots').innerHTML = D.demo.screenshots.map((p, i) => `<a href="../../${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" src="../../${esc(p)}" alt="Replay dashboard screenshot ${i + 1}"><span>${esc(p.split('/').pop().replace(/^\d+_/, '').replace(/\.png$/, '').replace(/_/g, ' '))}</span></a>`).join('');
+  const groups = [...new Set(D.figures.map(f => f.g))];
+  $('#gallery').innerHTML = groups.map(g => `<h3>${esc(g)}</h3><div class="gallery">${D.figures.filter(f => f.g === g).map(f => `<figure><a href="../../${esc(f.p)}" target="_blank" rel="noopener"><img loading="lazy" src="../../${esc(f.p)}" alt="${esc(f.t)}"></a><figcaption><b>${esc(f.t)}</b>${esc(f.d)}<br><code>${esc(f.p)}</code></figcaption></figure>`).join('')}</div>`).join('');
   $('#components').innerHTML = table(['Component', 'What it is', 'Command'], D.demo.components.map(c => [esc(c.t), esc(c.d), `<code>${esc(c.cmd)}</code>`]), [0, 1, 2]);
   $('#notImpl').innerHTML = D.demo.not_implemented.map(x => `<li>${esc(x)}</li>`).join('');
   $('#limCards').innerHTML = D.limitations.map(l => `<div class="card"><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p><div class="meta">Evidence: ${link(l.e)}</div></div>`).join('');

@@ -2,7 +2,7 @@
 
 A single offline page (`index.html`, about 0.2 MB, no server, no internet, no external libraries) that presents the project's real progress for the first faculty evaluation. It is separate from, and links to, the historical-replay dashboard (`../replay/index.html`), which is unchanged.
 
-> Research progress view built from saved result tables. All experimental results are exploratory (retrospective, test period already inspected). The hybrid Transformer-LSTM has **not** been implemented. The three-stage academic roadmap is a **proposal**: the university's requirements are not documented in the project and must be confirmed with the faculty.
+> Research progress view built from saved result tables. All experimental results are exploratory (retrospective, test period already inspected). The stage-only hybrid Transformer-LSTM has been trained and evaluated and did **not** beat the baselines (pre-registered criteria not met). The three-stage academic roadmap is a **proposal**: the university's requirements are not documented in the project and must be confirmed with the faculty.
 
 ## Launch
 ```
@@ -12,7 +12,7 @@ PYTHONPATH=src .venv/bin/python scripts/build_evaluation_dashboard.py  # rebuild
 Controls: top navigation with section highlighting, **Projector mode** (larger text), one light theme (no dark mode), interactive model comparison (evidence set, horizon, metric, event subset), tooltips on every chart mark, a data table under every chart, print styles.
 
 ## Sections
-A project overview (with the proposed, not implemented, architecture) · B three-phase academic roadmap (proposal) · C research progress (nine milestones, each with task status and evidence strength) · D model comparison (ordinary rows versus flood windows; cross-validation and the Phase 1C single split that includes the Transformer) · E five findings with their limits · F existing system demonstration (link to the replay dashboard, implemented components, not-implemented list) · G challenges and limitations · H next steps (proposed) · I evidence and verification.
+A project overview (with the proposed, not implemented, architecture) · B three-phase academic roadmap (proposal) · C research progress (nine milestones, each with task status and evidence strength) · D model comparison (ordinary rows versus flood windows; cross-validation and the Phase 1C single split that includes the Transformer) · E five findings with their limits · F existing system demonstration (link to the replay dashboard, implemented components, not-implemented list) · G result figures (12 saved report figures with captions and source paths) · H challenges and limitations · I next steps (proposed) · J evidence and verification.
 
 ## Where the numbers come from
 `scripts/build_evaluation_dashboard.py` reads the project's result tables (`reports/phase0|1c|1d|1e|1e_onset|upstream_protocol_support`, `experiments/registry.json`, `docs/UPSTREAM_INPUT_PROTOCOL.md`) and embeds them. Numbers in the text come from a `facts` dictionary (value, source file, derivation), listed with the SHA-256 of every source file in section I. No percentage-completion figures are used: the roadmap counts deliverables that exist with an evidence file, and says so.

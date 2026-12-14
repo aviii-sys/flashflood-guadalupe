@@ -369,11 +369,38 @@ def main() -> None:
                 {"t": "Pre-registered protocols and experiment registry", "d": f"{F('eng.protocols')} protocols, {F('eng.registry_entries')} registry entries with status and deviations", "cmd": "open experiments/REGISTRY.md"},
                 {"t": "Historical-replay dashboard", "d": "saved out-of-fold forecasts, 18 events, offline", "cmd": "open dashboard/replay/index.html"}],
             "not_implemented": ["A hybrid that beats the baselines (the stage-only hybrid was trained and did not), hybrid with upstream inputs (H2)", "Upstream-input experiments", "Probability / detection head and warning categories", "Real-time data ingestion, live forecasting or alerting", "Discharge forecasting"]}
+    # Saved report figures shown in the "Result figures" section. Captions describe only what each image shows.
+    figures = [
+        {"g": "Data and rainfall", "p": exists("reports/phase0/figures/fig2_hydrograph.png"), "t": "Stage record 2007 to 2026 with NWS flood categories",
+         "d": "The full 15-minute stage record at Spring Branch. Orange points mark events at or above the 25 ft action stage: floods are rare, short spikes on a low base flow."},
+        {"g": "Data and rainfall", "p": exists("reports/phase0/figures/fig3_annual_max.png"), "t": "Annual maximum stage",
+         "d": "Only four years (2015, 2016, 2025, 2026) exceed the 25 ft action stage; the first and last years are partial."},
+        {"g": "Data and rainfall", "p": exists("reports/gauge_rainfall/figures/fig2_era5_vs_gauges.png"), "t": "Daily basin rainfall: ERA5 reanalysis against rain gauges",
+         "d": "Points scatter widely around the 1:1 line and ERA5 falls far below the gauges on the wettest days, one reason ERA5 was judged unreliable for flood timing."},
+        {"g": "Model comparison", "p": exists("reports/phase1d/figures/fig1_pooled_rmse.png"), "t": "Pooled out-of-fold RMSE by model and horizon (Phase 1D)",
+         "d": "Left: all rows (log scale). Right: flood windows of events of 10 ft or more. Whiskers are 95% storm-cluster bootstrap intervals; flood-window errors are an order of magnitude larger."},
+        {"g": "Model comparison", "p": exists("reports/phase1d/figures/fig2_per_fold_flood_window_rmse.png"), "t": "Flood-window RMSE in each cross-validation fold",
+         "d": "Error depends far more on which storms fall in a fold than on the model; fold 2 (including the 34.5 ft flood of May 2015) is the hardest for every model."},
+        {"g": "Model comparison", "p": exists("reports/phase1c/figures/fig1_test_rmse_by_model.png"), "t": "Single split including the Transformer (Phase 1C)",
+         "d": "Exploratory test on one chronological split with 4 flood events; dots are the 5 seeds. The Transformer has a higher error than the GRU and LSTM at every horizon. Not directly comparable with the cross-validation."},
+        {"g": "Forecast timing", "p": exists("reports/phase1d/figures/fig3_events_3h.png"), "t": "Observed stage against 3 h-ahead forecasts at the 18 held-out events",
+         "d": "In most events the forecast curves look like the observed curve shifted later: the models follow a rise rather than anticipate it."},
+        {"g": "Forecast timing", "p": exists("reports/phase1e_onset/figures/figO4_issue_time_view_official_events.png"), "t": "Issue-time view of two official-stage floods",
+         "d": "What each forecast, made at the time on the x axis, said would happen, against what happened. On 2025-07-05 both GRUs predicted no change until the river had already started rising."},
+        {"g": "Forecast timing", "p": exists("reports/phase1e_onset/figures/figO3_pre_onset_anticipation.png"), "t": "Did any forecast issued before the rise predict it?",
+         "d": "Dots: the largest change the GRUs predicted before the river rose. Crosses: the rise that followed. The pre-onset forecasts stay small even before the largest rises."},
+        {"g": "Forecast timing", "p": exists("reports/phase1e/figures/fig1_paired_differences.png"), "t": "72 h minus 24 h input window (Phase 1E)",
+         "d": "Positive values mean the 72 h window had the larger error. The pooled differences (orange, 95% interval) sit at or above zero at every horizon, so 24 h was kept."},
+        {"g": "Upstream gauges and hybrid", "p": exists("reports/upstream_feasibility/figures/fig_upstream_long_lead_events.png"), "t": "Upstream gauges rising before Spring Branch",
+         "d": "In the six upstream-led events, Comfort, Kerrville or Hunt rose 6 to 26 h before the target gauge (dotted line: first 1 ft in 3 h rise at Spring Branch). Current models do not see these gauges; straight segments are gaps in the upstream record."},
+        {"g": "Upstream gauges and hybrid", "p": exists("reports/hybrid_h1/figures/fig2_events_with_30min_lead.png"), "t": "Stage-only hybrid: events alarmed at least 30 minutes early",
+         "d": "Hybrid (seed mean; line = range of 3 seeds) against the best single baseline. The hybrid is below the baseline in all six definition-horizon cells shown."},
+    ]
     doc = {"meta": {"title": "Hybrid Transformer-LSTM for Real-Time Flash-Flood Forecasting and Early Warning: first evaluation progress review",
                     "station": "USGS 08167500, Guadalupe River near Spring Branch, Texas (NWS id SRGT2)", "horizons": HZ, "built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
                     "notice": "Research progress dashboard built from the project's saved result tables. All experimental results are exploratory (retrospective, test period already inspected). The stage-only hybrid Transformer-LSTM has been trained and evaluated and did not beat the baselines (pre-registered criteria not met). The academic roadmap is a proposal pending faculty confirmation."},
            "facts": FACTS, "model_cv": model_cv, "single_split": single, "paired_cv": paired_cv, "paired_1c": paired_1c, "detection": detection, "window": window, "onset": onset,
-           "example": example, "strip": strip, "upstream": upstream_rows, "milestones": milestones, "roadmap": roadmap, "limitations": limitations, "next_steps": next_steps, "demo": demo,
+           "example": example, "strip": strip, "upstream": upstream_rows, "milestones": milestones, "roadmap": roadmap, "limitations": limitations, "next_steps": next_steps, "demo": demo, "figures": figures,
            "tests": tests, "sources": SOURCES}
     payload = json.dumps(doc, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     html = (DIR / "template.html").read_text()

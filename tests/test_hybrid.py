@@ -124,6 +124,10 @@ def test_saved_hybrid_runs_match_their_manifest():
         pytest.skip("hybrid runs not present")
     m = json.loads(man.read_text())
     assert len(m) >= 18
+    # predictions.npz and *.pt are git-ignored (ARTIFACTS.md); the manifest is tracked, so a clone has it without the binaries.
+    binaries = [Path("reports/hybrid_h1/runs") / n / f for n in m for f in ("predictions.npz", "checkpoint.pt")]
+    if not any(b.exists() for b in binaries):
+        pytest.skip("hybrid run binaries not present (git-ignored; restore from backup to verify)")
     for name, h in m.items():
         d = Path("reports/hybrid_h1/runs") / name
         assert dl.sha256_file(d / "predictions.npz") == h["predictions_sha256"] and dl.sha256_file(d / "checkpoint.pt") == h["checkpoint_sha256"]

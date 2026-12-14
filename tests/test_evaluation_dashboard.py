@@ -124,6 +124,7 @@ def _local_paths(doc) -> set:
         paths.update(d["e"] for d in p["deliverables"] if d["e"])
     paths.update(item["e"] for item in doc["limitations"])
     paths.update(doc["demo"]["screenshots"])
+    paths.update(f["p"] for f in doc["figures"])
     return paths
 
 
