@@ -97,6 +97,12 @@ td.l, th.l { text-align:left; } .scroll { overflow:auto; max-height:24rem; margi
 .legend { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; font-size:.8rem; color:var(--ink2); margin:.2rem 0 .5rem; } .legend i { display:inline-block; width:.9rem; height:.55rem; margin-right:.35rem; vertical-align:middle; }
 .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:1rem; margin-top:.9rem; }
 .shots a { display:block; border:1px solid var(--border); background:var(--paper); text-decoration:none; color:var(--ink2); font-size:.8rem; } .shots a:hover { border-color:var(--ink2); }
+.cls { margin:.6rem 0; } .clsbox { border:1px solid var(--border); border-left:5px solid; padding:.5rem .7rem; font-size:.85rem; color:var(--ink2); } .clsbox b { display:block; font-size:1.3rem; color:var(--ink); }
+.clsbox.c1 { border-left-color:var(--bad); } .clsbox.c0 { border-left-color:var(--s1); } .clsbox.cn { border-left-color:var(--muted); }
+select { font:inherit; padding:.3rem .5rem; border:1px solid var(--border); background:var(--paper); color:var(--ink); max-width:100%; }
+td.y1, span.y1 { color:var(--bad); font-weight:700; }
+#dsAbout dd { overflow-wrap:anywhere; } #dsCols td { white-space:normal; } #dsCols td:first-child { white-space:nowrap; } #dsCols code { display:inline-block; margin:.08rem 0; }
+#dataset .ctl { min-width:0; max-width:100%; } #dsEv { width:100%; } #dsCols { max-height:none; }
 .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap:1.1rem; margin:.6rem 0 1.4rem; }
 .gallery figure { margin:0; border:1px solid var(--border); background:var(--paper); display:flex; flex-direction:column; }
 .gallery figure a { display:block; background:#fff; border-bottom:1px solid var(--border); } .gallery figure a:hover { outline:2px solid var(--ink2); }
@@ -133,7 +139,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </div></header>
 
 <nav class="top" aria-label="Sections"><div class="wrap" id="nav">
-  <a href="#overview">Overview</a><a href="#progress">Progress</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#demo">System demo</a><a href="#figures">Figures</a><a href="#limits">Limitations</a><a href="#next">Next steps</a>
+  <a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#progress">Progress</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#demo">System demo</a><a href="#figures">Figures</a><a href="#limits">Limitations</a><a href="#next">Next steps</a>
   <span class="sp"></span><button id="projBtn" type="button" aria-pressed="false" title="Larger text for a projector">Projector</button>
 </div></nav>
 
@@ -169,15 +175,37 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
   <div class="card" style="margin-top:.9rem"><h3>Current development status</h3><div class="twocol" id="statusCols"></div></div>
 </section>
 
+<section class="block" id="dataset" aria-labelledby="h-dataset">
+  <h2 id="h-dataset"><span class="letter">B</span>Dataset</h2>
+  <p class="lead">One row per 15-minute time step at the gauge, with the features a model may use and the target class it must predict.</p>
+  <div class="card"><h3>What the dataset is</h3><dl class="kv" id="dsAbout"></dl></div>
+  <div class="card" style="margin-top:.9rem"><h3>Columns</h3><div class="scroll" id="dsCols"></div></div>
+  <div class="card" style="margin-top:.9rem"><h3>Target class</h3>
+    <p><code>target_class</code> answers one question for every row: <b>will the river reach 10 ft or more within the next hour?</b></p>
+    <div class="grid g3 cls"><div class="clsbox c1"><b>1</b>yes: a reading in the next hour is 10 ft or more</div><div class="clsbox c0"><b>0</b>no: all four next readings are observed and below 10 ft</div><div class="clsbox cn"><b>empty</b>unknown: a next reading is missing and none of the others reach 10 ft</div></div>
+    <p class="meta">The label uses only the future, so it is never a model input. The same label exists for 15 min, 30 min and 3 h (<code>flood_ge10ft_next_*</code>). 10 ft is the project's experimental threshold; the official NWS levels are shown separately below.</p>
+    <div class="twocol"><div><h4>Rows per class (1 h label)</h4><div class="scroll" id="dsClassT"></div></div><div><h4>Class 1 rows per horizon</h4><svg class="chart" id="dsHz" role="img" aria-label="Class 1 rows per forecast horizon, all and before flooding"></svg></div></div>
+    <p class="not" id="dsNote"></p>
+  </div>
+  <div class="card" style="margin-top:.9rem"><h3>Official NWS danger level of each row</h3><p class="meta"><code>nws_category_now</code> is the official category of the reading at t (descriptive, not a target).</p><div class="scroll" id="dsNws"></div></div>
+  <div class="figcard" style="margin-top:.9rem"><h3>Target class of each row during a flood</h3>
+    <div class="controls"><div class="ctl"><label class="lab" for="dsEv">Flood episode (10 ft or more)</label><select id="dsEv"></select></div></div>
+    <div class="legend"><span><i style="background:var(--bad);border-radius:50%"></i>class 1</span><span><i style="background:var(--s1);border-radius:50%"></i>class 0</span><span><i style="border:2px solid var(--muted);border-radius:50%;background:transparent"></i>empty</span><span>dashed: 10 ft</span></div>
+    <svg class="chart" id="dsRowC" role="img" aria-label="Stage of each 15-minute row coloured by its target class"></svg>
+    <p class="meta">6 h before the river first reaches 10 ft to 18 h after. Class 1 starts one hour before the crossing: those early rows are the ones a warning needs.</p>
+    <details><summary>Every row of this window</summary><div class="scroll" id="dsRowT" style="max-height:24rem"></div></details>
+  </div>
+</section>
+
 <section class="block" id="progress" aria-labelledby="h-progress">
-  <h2 id="h-progress"><span class="letter">B</span>Research progress</h2>
+  <h2 id="h-progress"><span class="letter">C</span>Research progress</h2>
   <p class="lead">Each milestone shows task status and evidence strength.</p>
   <div class="legend"><span><i style="background:var(--done)"></i>Task status</span><span><i style="background:var(--ink2)"></i>Evidence strength</span><span>Confirmatory (untouched-test) results: none exist yet</span></div>
   <div class="grid g3" id="milestones"></div>
 </section>
 
 <section class="block" id="models" aria-labelledby="h-models">
-  <h2 id="h-models"><span class="letter">C</span>Model comparison</h2>
+  <h2 id="h-models"><span class="letter">D</span>Model comparison</h2>
   <p class="lead">Forecast error (RMSE, ft; lower is better), ordinary conditions versus flood windows.</p>
   <div class="controls">
     <div class="ctl"><span class="lab" id="lEv">Evidence set</span><div class="seg" role="radiogroup" aria-labelledby="lEv" id="segEv"></div></div>
@@ -194,7 +222,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </section>
 
 <section class="block" id="findings" aria-labelledby="h-findings">
-  <h2 id="h-findings"><span class="letter">D</span>Important research findings</h2>
+  <h2 id="h-findings"><span class="letter">E</span>Important research findings</h2>
   <p class="lead">All results are exploratory.</p>
   <div class="figcard" id="f1"><h3>1. Why do simple baselines remain competitive?</h3><div class="answer" id="f1a"></div><div class="legend" id="f1l"></div><svg class="chart" id="f1c" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="f1t"></div></details><p class="not" id="f1n"></p></div>
   <div class="figcard" id="f2"><h3>2. Why have neural networks not shown a reliable advantage?</h3><div class="answer" id="f2a"></div><div class="legend" id="f2l"></div><div class="twocol"><div><svg class="chart" id="f2c" role="img"></svg></div><div><svg class="chart" id="f2d" role="img"></svg></div></div><details><summary>Data table</summary><div class="scroll" id="f2t"></div></details><p class="not" id="f2n"></p></div>
@@ -204,25 +232,25 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 </section>
 
 <section class="block" id="demo" aria-labelledby="h-demo">
-  <h2 id="h-demo"><span class="letter">E</span>Existing system demonstration</h2>
+  <h2 id="h-demo"><span class="letter">F</span>Existing system demonstration</h2>
   <div class="card"><h3>Historical-replay dashboard</h3><p>Offline viewer of the saved out-of-fold forecasts for the 18 evaluated floods: observed versus predicted stage, four horizons, error metrics. Retrospective, not live.</p>
     <p class="noprint"><a class="btn" id="replayBtn" href="../replay/index.html" target="_blank" rel="noopener">Open the historical-replay dashboard</a></p><div class="shots" id="shots"></div></div>
 </section>
 
 <section class="block" id="figures" aria-labelledby="h-figures">
-  <h2 id="h-figures"><span class="letter">F</span>Result figures</h2>
+  <h2 id="h-figures"><span class="letter">G</span>Result figures</h2>
   <p class="lead">Saved figures from the reports. Select one to enlarge.</p>
   <div id="gallery"></div>
 </section>
 
 <section class="block" id="limits" aria-labelledby="h-limits">
-  <h2 id="h-limits"><span class="letter">G</span>Challenges and limitations</h2>
+  <h2 id="h-limits"><span class="letter">H</span>Challenges and limitations</h2>
   <div class="grid g3" id="limCards"></div>
   <div class="figcard" style="margin-top:1rem"><h3>Every flood event of 10 ft or more since 2007</h3><div class="legend" id="stripL"></div><svg class="chart" id="stripC" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="stripT"></div></details><p class="not">Two 2010 events fall in the initial training segment and are not evaluated.</p></div>
 </section>
 
 <section class="block" id="next" aria-labelledby="h-next">
-  <h2 id="h-next"><span class="letter">H</span>Next steps</h2>
+  <h2 id="h-next"><span class="letter">I</span>Next steps</h2>
   <p class="lead">Proposed; subject to the research guide's and faculty's approval.</p>
   <div class="callout prop">The stage-only hybrid <b>did not beat the baselines</b>, so no further tuning on the same inputs. A hybrid with upstream inputs follows only if those inputs help.</div>
   <div class="grid g3" id="nextCards"></div>
@@ -291,6 +319,43 @@ function dotWhisker(svg, cats, rows, o) {
   g.push(`<text x="${ml}" y="${H - 8}" style="font-size:.68rem">${esc(o.xLabel || '')}</text>`);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g.join('');
 }
+function renderDataset() {
+  const X = D.dataset, nm = { '15m': '15 min', '30m': '30 min', '1h': '1 h', '3h': '3 h' }, pct = v => (100 * v).toFixed(2) + '%';
+  $('#dsAbout').innerHTML = [['Gauge', D.meta.station], ['Period', `${F('ds.first')} to ${F('ds.last')} (UTC), the full re-fetched record; the experiments used a frozen copy to ${F('p0.last')} (${F('p0.rows').toLocaleString()} rows)`], ['Size', `${F('ds.rows').toLocaleString()} rows &times; ${F('ds.n_columns')} columns; valid stage on ${F('ds.valid_pct')}% of rows`],
+    ['Sources', 'USGS stage and discharge (15 min); ERA5 basin rainfall (hourly, retrospective only); NWS flood levels for SRGT2'], ['One row', 'the state of the river at time t, with features built from data up to t only'],
+    ['Splits', 'chronological: train to 2017, validation 2018 to 2021, test from 2022; never split rows at random'], ['File', `<code>${esc(X.file)}</code>, built by <code>scripts/build_flood_dataset.py</code>`]]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('#dsCols').innerHTML = table(['Group', 'Columns', 'Meaning'], X.col_groups.map(g => [`<b>${esc(g.g)}</b>`, g.cols.map(c => `<code>${esc(c)}</code>`).join(' '), esc(g.d)]), [0, 1, 2]);
+  const one = X.classes.filter(r => r.target === 'flood_ge10ft_next_1h'), lab = { all: 'All', train: 'Train', val: 'Validation', test: 'Test' };
+  $('#dsClassT').innerHTML = table(['Split', 'Class 0', 'Class 1', 'Empty', 'Class 1 rate', 'Class 1 before flooding', 'Storms'],
+    ['train', 'val', 'test', 'all'].map(s => one.find(r => r.split === s)).map(r => [lab[r.split], r.negative.toLocaleString(), r.positive.toLocaleString(), r.unknown.toLocaleString(), pct(r.positive_rate), r.positive_not_yet_flooding, r.storm_clusters_with_positive]), [0]);
+  const all = X.classes.filter(r => r.split === 'all');
+  const drawHz = () => barChart($('#dsHz'), all.flatMap(r => { const h = r.target.replace('flood_ge10ft_next_', ''); return [
+    { label: `${nm[h]}: all`, color: 'var(--bad)', value: r.positive, valueLabel: r.positive.toLocaleString(), tip: `${nm[h]} label: ${r.positive.toLocaleString()} class 1 rows` },
+    { label: `${nm[h]}: before 10 ft`, color: 'var(--bad)', hollow: true, value: r.positive_not_yet_flooding, valueLabel: String(r.positive_not_yet_flooding), tip: `${nm[h]} label: ${r.positive_not_yet_flooding} class 1 rows while the river was still below 10 ft` }]; }),
+    { ml: 120, rowH: 24, unit: 'class 1 rows (filled: all; hollow: river still below 10 ft at t)' });
+  drawHz();
+  $('#dsNote').innerHTML = `<b>Very imbalanced:</b> ${F('ds.pos').toLocaleString()} class 1 rows (${F('ds.pos_rate_pct')}%) against ${F('ds.neg').toLocaleString()} class 0, from only ${F('ds.pos_clusters')} storms. Only ${F('ds.pos_before')} class 1 rows come before the river reaches 10 ft; the rest are already flooding, where persistence gets the label right.`;
+  $('#dsNws').innerHTML = table(['Category', 'Stage (ft)', 'Rows'], X.nws.map(r => [esc(r.cat.replace('_', ' ')), esc(r.stage), r.rows.toLocaleString()]), [0]);
+  const sel = $('#dsEv');
+  sel.innerHTML = X.events.map((e, i) => `<option value="${i}" ${e.start.startsWith('2025-07-05') ? 'selected' : ''}>${esc(e.start)} UTC, peak ${e.peak} ft (${esc(e.split)})</option>`).join('');
+  const draw = () => { const e = X.events[+sel.value], n = e.t.length, svg = $('#dsRowC');
+    const W = width(svg), H = 300, ml = 44, mr = 14, mt = 12, mb = 40, vals = e.stage.filter(v => v !== null), ymax = Math.max(12, ...vals) * 1.08;
+    const Xp = i => ml + i / (n - 1) * (W - ml - mr), Y = v => mt + (1 - v / ymax) * (H - mt - mb), g = [];
+    ticks(0, ymax, 5).forEach(v => g.push(`<line class="grid" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`));
+    for (let i = 0; i < n; i += 16) g.push(`<text x="${Xp(i)}" y="${H - mb + 16}" text-anchor="middle">${esc(e.t[i].slice(5).replace('T', ' '))}</text>`);
+    g.push(`<line x1="${ml}" x2="${W - mr}" y1="${Y(10)}" y2="${Y(10)}" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="${W - mr}" y="${Y(10) - 5}" text-anchor="end" style="font-size:.68rem">10 ft</text>`);
+    let d = ''; e.stage.forEach((v, i) => { if (v === null) return; d += (d && e.stage[i - 1] !== null ? 'L' : 'M') + Xp(i).toFixed(1) + ',' + Y(v).toFixed(1); });
+    g.push(`<path d="${d}" fill="none" stroke="var(--ink2)" stroke-width="1.4"/>`);
+    e.stage.forEach((v, i) => { if (v === null) return; const y = e.y[i], c = y === 1 ? 'var(--bad)' : y === 0 ? 'var(--s1)' : 'transparent';
+      g.push(`<circle cx="${Xp(i)}" cy="${Y(v)}" r="3.6" fill="${c}" ${y === null ? 'stroke="var(--muted)" stroke-width="1.5"' : ''} data-tip="${esc(e.t[i])} UTC<br>stage ${v} ft<br>target_class: <b>${y === null ? 'empty' : y}</b><br>NWS: ${esc(e.nws[i] || 'n/a')}"/>`); });
+    g.push(`<text x="${ml}" y="${H - 6}" style="font-size:.68rem">stage (ft); each dot is one 15-minute row, coloured by its target class; times UTC (MM-DD hh:mm)</text>`);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g.join('');
+    $('#dsRowT').innerHTML = table(['Time (UTC)', 'Stage (ft)', 'Change in last 1 h (ft)', 'target_class', 'NWS category now'],
+      e.t.map((t, i) => [esc(t), e.stage[i] === null ? '—' : e.stage[i].toFixed(2), e.d1h[i] === null ? '—' : e.d1h[i].toFixed(2), e.y[i] === null ? 'empty' : `<span class="${e.y[i] === 1 ? 'y1' : ''}">${e.y[i]}</span>`, esc((e.nws[i] || '—').replace('_', ' '))]), [0, 4]); };
+  sel.addEventListener('change', draw); draw(); dsDraw = () => { drawHz(); draw(); };
+}
+let dsDraw = null;
 function legendHtml(items) { return items.map(i => `<span><i style="background:${i.c}${i.dash ? ';opacity:.7' : ''}"></i>${esc(i.l)}</span>`).join(''); }
 
 // ---------------------------------------------------------------- header, overview, roadmap, milestones
@@ -459,8 +524,8 @@ function initChrome() {
   $('#projBtn').addEventListener('click', () => { const on = document.documentElement.classList.toggle('proj'); $('#projBtn').setAttribute('aria-pressed', String(on)); try { localStorage.setItem('eval-proj', on ? '1' : '0'); } catch (e) { /* ignore */ } redraw(); });
   try { if (localStorage.getItem('eval-proj') === '1') { document.documentElement.classList.add('proj'); $('#projBtn').setAttribute('aria-pressed', 'true'); } } catch (e) { /* ignore */ }
 }
-function redraw() { renderModels(); renderFindings(); renderRest(); }
-renderStatic(); initModels(); initChrome(); redraw();
+function redraw() { renderModels(); renderFindings(); renderRest(); if (dsDraw) dsDraw(); }
+renderStatic(); renderDataset(); initModels(); initChrome(); redraw();
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 150); });
 
 // ---------------------------------------------------------------- back-to-top link

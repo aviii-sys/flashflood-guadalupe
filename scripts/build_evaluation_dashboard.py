@@ -1,8 +1,8 @@
 """Build the Faculty Evaluation Dashboard (dashboard/evaluation/index.html) from the project's OWN saved result tables.
 
-Every number shown on the page is read from a table or JSON file listed in `sources` (path + SHA-256 are embedded and displayed in the page's Evidence section).
+Every number shown on the page is read from a table or JSON file listed in `sources` (path + SHA-256 are embedded in the page data and checked by the tests).
 Narrative numbers come from the `facts` dictionary, which records for each fact its value, source file and how it was derived.
-The academic three-phase roadmap is a PROPOSAL: no university phase requirements are documented in the repository.
+The Dataset section reads the 15-minute modelling table (data/processed/..., git-ignored; build it with scripts/build_flood_dataset.py) and reports/flood_dataset/*.csv.
 
 Usage (project root): PYTHONPATH=src python scripts/build_evaluation_dashboard.py        Output: dashboard/evaluation/index.html (self-contained, offline)
 Open:  open dashboard/evaluation/index.html
@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from flashflood import folds
+from flashflood import data, events, folds
 
 warnings.filterwarnings("ignore")
 ROOT = Path(".")
@@ -338,6 +338,50 @@ def main() -> None:
     ]
     demo = {"replay": "../replay/index.html", "screenshots": [exists(f"dashboard/replay/screenshots/{n}") for n in ("01_event_replay_overview.png", "03_issue_time_view.png", "04_missing_observations_and_unavailable_forecasts.png")],
             "not_implemented": ["A hybrid that beats the baselines (the stage-only hybrid was trained and did not), hybrid with upstream inputs (H2)", "Upstream-input experiments", "Probability / detection head and warning categories", "Real-time data ingestion, live forecasting or alerting", "Discharge forecasting"]}
+    # ---- Dataset section: the 15-minute modelling table and its target class (scripts/build_flood_dataset.py)
+    dsf = "data/processed/guadalupe_08167500_15min_dataset.csv.gz"           # git-ignored, re-creatable; read directly like the OOF predictions
+    ds = pd.read_csv(ROOT / dsf, usecols=["datetime_utc", "stage_ft", "s", "d_1h", "valid", "target_class", "nws_category_now", "split", "storm_cluster_id"])
+    ds["datetime_utc"] = pd.to_datetime(ds.datetime_utc, utc=True)
+    ds = ds.set_index("datetime_utc")
+    bal = rd("reports/flood_dataset/class_balance.csv")
+    cols = rd("reports/flood_dataset/columns.csv")
+    tb = bal[bal.target == "flood_ge10ft_next_1h"].set_index("split")
+    fact("ds.rows", int(len(ds)), dsf, "rows of the 15-minute table")
+    fact("ds.first", str(ds.index.min())[:10], dsf, "first timestamp")
+    fact("ds.last", str(ds.index.max())[:10], dsf, "last timestamp")
+    fact("ds.valid_pct", round(100 * float(ds.valid.mean()), 1), dsf, "share of rows with a valid stage reading")
+    fact("ds.n_columns", int(len(cols)) + 1, "reports/flood_dataset/columns.csv", "listed columns plus datetime_utc")
+    fact("ds.pos", int(tb.loc["all", "positive"]), "reports/flood_dataset/class_balance.csv", "target_class = 1, all splits")
+    fact("ds.neg", int(tb.loc["all", "negative"]), "reports/flood_dataset/class_balance.csv", "target_class = 0, all splits")
+    fact("ds.unknown", int(tb.loc["all", "unknown"]), "reports/flood_dataset/class_balance.csv", "target_class empty, all splits")
+    fact("ds.pos_rate_pct", round(100 * float(tb.loc["all", "positive_rate"]), 2), "reports/flood_dataset/class_balance.csv", "positive / labelled, %")
+    fact("ds.pos_before", int(tb.loc["all", "positive_not_yet_flooding"]), "reports/flood_dataset/class_balance.csv", "class 1 rows where the stage is still below 10 ft at t")
+    fact("ds.pos_clusters", int(tb.loc["all", "storm_clusters_with_positive"]), "reports/flood_dataset/class_balance.csv", "storm clusters containing class 1 rows")
+    class_rows = rows(bal, ["target", "split", "rows", "labelled", "positive", "negative", "unknown", "positive_rate", "positive_not_yet_flooding", "storm_clusters_with_positive"])
+    groups = [("Time", lambda c: c == "datetime_utc", "time step t (UTC); one row every 15 minutes"),
+              ("Observation", lambda c: c in ("stage_ft", "discharge_cfs", "stage_code", "provisional", "valid"), "raw gauge reading, USGS approval code, validity flag"),
+              ("Stage features", lambda c: c in ("s", "max24h", "max72h") or c.startswith("d_"), "cleaned stage and its change over 15 min to 24 h, recent maxima (data up to t only)"),
+              ("Rainfall features", lambda c: c.startswith("rain_"), "ERA5 basin rainfall: last hour, sums over 3 h to 7 days, time since rain"),
+              ("Target classes", lambda c: c.startswith("flood_ge10ft_next_") or c == "target_class" or c.startswith("reaches_"), "future labels: does the stage reach the level within the horizon"),
+              ("Current state", lambda c: c in ("stage_ge10ft_now", "nws_category_now") or c.startswith("above_"), "level at t (descriptive, never a target)"),
+              ("Evaluation", lambda c: c in ("split", "storm_cluster_id"), "chronological split and storm cluster for grouped evaluation")]
+    names = ["datetime_utc"] + list(cols.column)
+    col_groups = [{"g": g, "cols": [c for c in names if f(c)], "d": d} for g, f, d in groups]
+    assert sum(len(x["cols"]) for x in col_groups) == len(names), "every dataset column must fall in one group"
+    nws_now = ds.nws_category_now.value_counts()
+    nws_rows = [{"cat": "no_flooding", "stage": "below 25", "rows": int(nws_now.get("no_flooding", 0))}] + \
+               [{"cat": k, "stage": f"{v:g} to {list(data.NWS_STAGES.values())[i + 1]:g}" if i + 1 < len(data.NWS_STAGES) else f"{v:g} or more", "rows": int(nws_now.get(k, 0))}
+                for i, (k, v) in enumerate(data.NWS_STAGES.items())]
+    ev10 = events.exceedance_events(ds.s, data.FLOOD_FT)
+    fact("ds.episodes", int(len(ev10)), dsf, "separate >= 10 ft episodes (merged < 24 h), events.exceedance_events")
+    ds_events = []
+    for e in ev10.itertuples():
+        w = ds.iloc[max(0, e.i0 - 24): e.i0 + 73]
+        ds_events.append({"start": str(ds.index[e.i0])[:16], "peak": round(float(e.peak_ft), 2), "split": str(ds.split.iloc[e.i0]), "cluster": int(ds.storm_cluster_id.iloc[e.i0]),
+                          "t": [str(x)[:16] for x in w.index], "stage": [None if pd.isna(v) else round(float(v), 2) for v in w.stage_ft],
+                          "d1h": [None if pd.isna(v) else round(float(v), 2) for v in w.d_1h], "y": [None if pd.isna(v) else int(v) for v in w.target_class],
+                          "nws": [None if pd.isna(v) else str(v) for v in w.nws_category_now]})
+    dataset = {"file": dsf, "classes": class_rows, "col_groups": col_groups, "nws": nws_rows, "events": ds_events}
     # Saved report figures shown in the "Result figures" section. Captions describe only what each image shows.
     figures = [
         {"g": "Data and rainfall", "p": exists("reports/phase0/figures/fig2_hydrograph.png"), "t": "Stage record 2007 to 2026 with NWS flood categories",
@@ -369,7 +413,7 @@ def main() -> None:
                     "station": "USGS 08167500, Guadalupe River near Spring Branch, Texas (NWS id SRGT2)", "horizons": HZ, "built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
                     "notice": "Research progress dashboard built from the project's saved result tables. All experimental results are exploratory (retrospective, test period already inspected). The stage-only hybrid Transformer-LSTM has been trained and evaluated and did not beat the baselines (pre-registered criteria not met). The academic roadmap is a proposal pending faculty confirmation."},
            "facts": FACTS, "model_cv": model_cv, "single_split": single, "paired_cv": paired_cv, "paired_1c": paired_1c, "detection": detection, "window": window, "onset": onset,
-           "example": example, "strip": strip, "upstream": upstream_rows, "milestones": milestones, "limitations": limitations, "next_steps": next_steps, "demo": demo, "figures": figures,
+           "example": example, "strip": strip, "upstream": upstream_rows, "milestones": milestones, "limitations": limitations, "next_steps": next_steps, "demo": demo, "figures": figures, "dataset": dataset,
            "tests": tests, "sources": SOURCES}
     payload = json.dumps(doc, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     html = (DIR / "template.html").read_text()

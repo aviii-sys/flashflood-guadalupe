@@ -173,3 +173,34 @@ def test_page_script_has_valid_javascript_syntax(tmp_path):
     f.write_text(scripts[0])
     r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[:500]
+
+
+def test_dataset_class_counts_equal_the_class_balance_table(doc):
+    bal = pd.read_csv("reports/flood_dataset/class_balance.csv")
+    shown = {(r["target"], r["split"]): (r["positive"], r["negative"], r["unknown"], r["positive_not_yet_flooding"]) for r in doc["dataset"]["classes"]}
+    for r in bal.itertuples():
+        assert shown[(r.target, r.split)] == (r.positive, r.negative, r.unknown, r.positive_not_yet_flooding)
+    t = bal[(bal.target == "flood_ge10ft_next_1h") & (bal.split == "all")].iloc[0]
+    assert doc["facts"]["ds.pos"]["value"] == t.positive and doc["facts"]["ds.neg"]["value"] == t.negative and doc["facts"]["ds.unknown"]["value"] == t.unknown
+    cols = ["datetime_utc"] + list(pd.read_csv("reports/flood_dataset/columns.csv").column)
+    assert sorted(c for g in doc["dataset"]["col_groups"] for c in g["cols"]) == sorted(cols)
+
+
+def test_every_shown_row_has_the_target_class_its_definition_gives(doc):
+    """target_class at t = 1 if any of the next 4 readings is >= 10 ft, 0 if all 4 are observed and below, empty otherwise; recomputed from the embedded stages."""
+    evs = doc["dataset"]["events"]
+    assert len(evs) == doc["facts"]["ds.episodes"]["value"] == 20
+    nws = [(39, "major"), (36, "moderate"), (30, "minor"), (25, "action")]
+    checked = 0
+    for e in evs:
+        st, y = e["stage"], e["y"]
+        assert len(st) == len(y) == len(e["t"]) == len(e["nws"])
+        assert 1 in y                                                     # every flood window contains class 1 rows
+        for i in range(len(st) - 4):
+            fut = st[i + 1:i + 5]
+            want = 1 if any(v is not None and v >= 10 for v in fut) else (0 if all(v is not None for v in fut) else None)
+            assert y[i] == want, (e["start"], e["t"][i])
+            checked += 1
+        for v, c in zip(st, e["nws"]):
+            assert c == (None if v is None else next((n for thr, n in nws if v >= thr), "no_flooding"))
+    assert checked > 1500
