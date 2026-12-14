@@ -125,12 +125,11 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
   <h1>Hybrid Transformer&ndash;LSTM Model for Real-Time Flash-Flood Forecasting and Early Warning</h1>
   <div class="sub" id="station"></div>
   <div class="badges">
-    <span class="chip done">Baselines, cross-validation and upstream feasibility complete</span>
-    <span class="chip prog">Results are exploratory (retrospective, test period already inspected)</span>
-    <span class="chip prog">Hybrid model (stage-only): trained and evaluated; did not beat the baselines</span>
-    <span class="chip none">No live or operational component</span>
+    <span class="chip done">Baselines and cross-validation complete</span>
+    <span class="chip prog">Results exploratory</span>
+    <span class="chip prog">Stage-only hybrid: did not beat the baselines</span>
+    <span class="chip none">No live system</span>
   </div>
-  <div class="notice" id="notice" role="note"></div>
 </div></header>
 
 <nav class="top" aria-label="Sections"><div class="wrap" id="nav">
@@ -142,7 +141,6 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 
 <section class="block" id="overview" aria-labelledby="h-overview">
   <h2 id="h-overview"><span class="letter">A</span>Project overview</h2>
-  <p class="lead">What the project is about, where the data come from, and what exists today.</p>
   <div class="grid g4" id="glance"></div>
   <div class="grid g2" style="margin-top:.9rem">
     <div class="card"><h3>Research problem and objective</h3>
@@ -166,29 +164,28 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
         <path d="M138,59 H188" stroke="var(--muted)" marker-end="url(#arr)" fill="none"/><path d="M138,179 H188" stroke="var(--muted)" marker-end="url(#arr)" fill="none"/><path d="M320,59 H340 V110 H358" stroke="var(--muted)" marker-end="url(#arr)" fill="none"/><path d="M320,179 H340 V140 H358" stroke="var(--muted)" marker-end="url(#arr)" fill="none"/><path d="M440,125 H472" stroke="var(--muted)" marker-end="url(#arr)" fill="none"/>
         <text x="280" y="236" text-anchor="middle" style="font-size:.7rem">As trained (E23): stage-only inputs. Proposed next inputs: upstream gauges, rainfall.</text>
       </svg>
-      <p class="meta">Trained on the six cross-validation folds with 3 seeds (E23, <code>reports/HYBRID_H1_REPORT.md</code>). With the same stage-only inputs it did not beat ridge or the GRU, and it gave no extra 30-minute warnings; neither pre-registered criterion was met. See milestone &ldquo;Hybrid Transformer-LSTM&rdquo; for the numbers.</p></div>
+      <p class="meta">Trained on 6 folds &times; 3 seeds (E23). Did not beat ridge or the GRU; neither pre-registered criterion was met.</p></div>
   </div>
   <div class="card" style="margin-top:.9rem"><h3>Current development status</h3><div class="twocol" id="statusCols"></div></div>
 </section>
 
 <section class="block" id="roadmap" aria-labelledby="h-roadmap">
   <h2 id="h-roadmap"><span class="letter">B</span>Three-phase academic roadmap</h2>
-  <p class="lead">Where the project stands against the three academic evaluations.</p>
-  <div class="callout prop"><b>This three-stage structure is a proposal.</b> The university's requirements for the three evaluations (dates, deliverables, expectations for a working hybrid) are not documented anywhere in the project. Please confirm them with the faculty; the plan below should then be adjusted. The internal experiment phases (Phase 0, 1A to 1E) are research steps, not academic evaluations.</div>
+  <div class="callout prop"><b>This three-stage structure is a proposal.</b> The university's requirements are not documented anywhere in the project; to be confirmed with the faculty.</div>
   <div class="timeline" id="timeline"></div>
   <div class="callout" id="progressBasis"></div>
 </section>
 
 <section class="block" id="progress" aria-labelledby="h-progress">
   <h2 id="h-progress"><span class="letter">C</span>Research progress</h2>
-  <p class="lead">Milestones completed so far. Two separate labels are shown on each: whether the task is done, and how strong the evidence is. A finished task is not the same as a validated result.</p>
+  <p class="lead">Each milestone shows task status and evidence strength.</p>
   <div class="legend"><span><i style="background:var(--done)"></i>Task status</span><span><i style="background:var(--ink2)"></i>Evidence strength</span><span>Confirmatory (untouched-test) results: none exist yet</span></div>
   <div class="grid g3" id="milestones"></div>
 </section>
 
 <section class="block" id="models" aria-labelledby="h-models">
   <h2 id="h-models"><span class="letter">D</span>Model comparison</h2>
-  <p class="lead">Forecast error (RMSE, feet) at each horizon, in ordinary conditions versus flood windows. Lower is better. Pick the evidence set, horizon and metric.</p>
+  <p class="lead">Forecast error (RMSE, ft; lower is better), ordinary conditions versus flood windows.</p>
   <div class="controls">
     <div class="ctl"><span class="lab" id="lEv">Evidence set</span><div class="seg" role="radiogroup" aria-labelledby="lEv" id="segEv"></div></div>
     <div class="ctl"><span class="lab" id="lH">Forecast horizon</span><div class="seg" role="radiogroup" aria-labelledby="lH" id="segH"></div></div>
@@ -205,7 +202,7 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 
 <section class="block" id="findings" aria-labelledby="h-findings">
   <h2 id="h-findings"><span class="letter">E</span>Important research findings</h2>
-  <p class="lead">Five questions the evidence answers, each with its limits. All results are exploratory.</p>
+  <p class="lead">All results are exploratory.</p>
   <div class="figcard" id="f1"><h3>1. Why do simple baselines remain competitive?</h3><div class="answer" id="f1a"></div><div class="legend" id="f1l"></div><svg class="chart" id="f1c" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="f1t"></div></details><p class="not" id="f1n"></p></div>
   <div class="figcard" id="f2"><h3>2. Why have neural networks not shown a reliable advantage?</h3><div class="answer" id="f2a"></div><div class="legend" id="f2l"></div><div class="twocol"><div><svg class="chart" id="f2c" role="img"></svg></div><div><svg class="chart" id="f2d" role="img"></svg></div></div><details><summary>Data table</summary><div class="scroll" id="f2t"></div></details><p class="not" id="f2n"></p></div>
   <div class="figcard" id="f3"><h3>3. Why are sudden river rises difficult to anticipate?</h3><div class="answer" id="f3a"></div><div class="legend" id="f3l"></div><svg class="chart" id="f3c" role="img"></svg><div class="twocol" style="margin-top:.6rem"><div><svg class="chart" id="f3d" role="img"></svg></div><div id="f3e"></div></div><details><summary>Data table</summary><div class="scroll" id="f3t"></div></details><p class="not" id="f3n"></p></div>
@@ -215,38 +212,36 @@ html.proj nav.top .wrap { gap:.8rem; } html.proj nav.top a { font-size:.78rem; }
 
 <section class="block" id="demo" aria-labelledby="h-demo">
   <h2 id="h-demo"><span class="letter">F</span>Existing system demonstration</h2>
-  <p class="lead">What has actually been built. Nothing on this page is a live forecast.</p>
-  <div class="card"><h3>Historical-replay dashboard</h3><p>An offline viewer of the saved out-of-fold forecasts for the 18 evaluated flood events: observed versus predicted stage for GRU, LSTM, ridge and the damped trend (plus persistence, XGBoost and the 72 h GRU), four horizons, forecasts drawn at issue or target time, peak levels, error metrics and data-quality information. It is a retrospective replay, not a live forecasting system.</p>
+  <div class="card"><h3>Historical-replay dashboard</h3><p>Offline viewer of the saved out-of-fold forecasts for the 18 evaluated floods: observed versus predicted stage, four horizons, error metrics. Retrospective, not live.</p>
     <p class="noprint"><a class="btn" id="replayBtn" href="../replay/index.html" target="_blank" rel="noopener">Open the historical-replay dashboard</a></p><div class="shots" id="shots"></div></div>
-  <div class="grid g2" style="margin-top:.9rem"><div class="card"><h3>Implemented components</h3><div class="wide" id="components"></div></div><div class="card"><h3>Not implemented (proposed work only)</h3><ul class="plain" id="notImpl"></ul><p class="meta">These items are shown here so that nothing is mistaken for a completed feature.</p></div></div>
+  <div class="grid g2" style="margin-top:.9rem"><div class="card"><h3>Implemented components</h3><div class="wide" id="components"></div></div><div class="card"><h3>Not implemented (proposed work only)</h3><ul class="plain" id="notImpl"></ul></div></div>
 </section>
 
 <section class="block" id="figures" aria-labelledby="h-figures">
   <h2 id="h-figures"><span class="letter">G</span>Result figures</h2>
-  <p class="lead">Figures produced by the project's analysis scripts, shown as saved in the reports. Select a figure to open it at full size. All results are exploratory.</p>
+  <p class="lead">Saved figures from the reports. Select one to enlarge.</p>
   <div id="gallery"></div>
 </section>
 
 <section class="block" id="limits" aria-labelledby="h-limits">
   <h2 id="h-limits"><span class="letter">H</span>Challenges and limitations</h2>
-  <p class="lead">The real constraints on what the results can support.</p>
   <div class="grid g3" id="limCards"></div>
-  <div class="figcard" style="margin-top:1rem"><h3>The flood record is short: every event at or above 10 ft since 2007</h3><div class="legend" id="stripL"></div><svg class="chart" id="stripC" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="stripT"></div></details><p class="not">Only the evaluated events (filled markers) can be used in out-of-fold tests; two 2010 events lie in the initial training segment. Events from the same storm are not independent.</p></div>
+  <div class="figcard" style="margin-top:1rem"><h3>The flood record is short: every event at or above 10 ft since 2007</h3><div class="legend" id="stripL"></div><svg class="chart" id="stripC" role="img"></svg><details><summary>Data table</summary><div class="scroll" id="stripT"></div></details><p class="not">Two 2010 events fall in the initial training segment and are not evaluated.</p></div>
 </section>
 
 <section class="block" id="next" aria-labelledby="h-next">
   <h2 id="h-next"><span class="letter">I</span>Next steps</h2>
-  <p class="lead">Proposed work for the second and third evaluations, subject to the research guide's and faculty's approval.</p>
-  <div class="callout prop">The stage-only hybrid Transformer&ndash;LSTM <b>has been trained and evaluated and did not beat the baselines</b>. By the pre-registered stop rule there is no further tuning on the same inputs; a hybrid <b>with upstream inputs</b> is proposed only if the upstream study shows those inputs help.</div>
+  <p class="lead">Proposed; subject to the research guide's and faculty's approval.</p>
+  <div class="callout prop">The stage-only hybrid <b>did not beat the baselines</b>, so no further tuning on the same inputs. A hybrid with upstream inputs follows only if those inputs help.</div>
   <div class="grid g3" id="nextCards"></div>
   <div class="card" style="margin-top:.9rem"><h3>Why the next step is new inputs, not a bigger model</h3><p id="whyBefore"></p></div>
 </section>
 
 <section class="block" id="evidence" aria-labelledby="h-evidence">
   <h2 id="h-evidence"><span class="letter">J</span>Evidence and verification</h2>
-  <p class="lead">Numbers in the charts and tables are read from saved result tables; numbers in the text come from the facts table below, each with its source file. This section lists them and how to re-check them.</p>
-  <div class="card"><h3>How to verify</h3><ul class="plain"><li>Rebuild from the tables: <code>PYTHONPATH=src .venv/bin/python scripts/build_evaluation_dashboard.py</code></li><li>Run the tests: <code>.venv/bin/python -m pytest -q</code> (<span id="testLine"></span>)</li><li>Every displayed metric can be compared with the CSV named in the tables below.</li></ul></div>
-  <details open><summary>Facts used in the text (value, source file, how it was derived)</summary><div class="scroll" id="factTable" style="margin-top:.4rem"></div></details>
+  <p class="lead">Every number comes from a saved result table, listed below with its source.</p>
+  <div class="card"><h3>How to verify</h3><ul class="plain"><li>Rebuild from the tables: <code>PYTHONPATH=src .venv/bin/python scripts/build_evaluation_dashboard.py</code></li><li>Run the tests: <code>.venv/bin/python -m pytest -q</code> (<span id="testLine"></span>)</li></ul></div>
+  <details><summary>Facts used in the text (value, source file, how it was derived)</summary><div class="scroll" id="factTable" style="margin-top:.4rem"></div></details>
   <details><summary>Source files with SHA-256</summary><div class="scroll" id="srcTable" style="margin-top:.4rem"></div></details>
 </section>
 </main>
@@ -316,7 +311,7 @@ function legendHtml(items) { return items.map(i => `<span><i style="background:$
 
 // ---------------------------------------------------------------- header, overview, roadmap, milestones
 function renderStatic() {
-  $('#station').textContent = D.meta.station + '. Forecast horizons: 15 min, 30 min, 1 h, 3 h.'; $('#site').textContent = D.meta.station; $('#notice').innerHTML = '<b>Read first.</b> ' + esc(D.meta.notice);
+  $('#station').textContent = D.meta.station + '. Forecast horizons: 15 min, 30 min, 1 h, 3 h.'; $('#site').textContent = D.meta.station;
   const stats = [[F('p0.rows').toLocaleString(), `15-minute stage readings, ${F('p0.first').slice(0, 4)} to ${F('p0.last').slice(0, 4)} (${F('p0.completeness_pct')}% of expected values present)`], [F('p1d.events_evaluated'), `flood events (stage of 10 ft or more) tested out of fold, from ${F('p1d.clusters_evaluated')} storm clusters`], [F('p1d.folds'), 'chronological cross-validation folds with a 27 h 15 min embargo'], [F('p0.official_events'), `events reached the official 25 ft NWS action stage (${F('p0.official_storms')} storms)`], [F('eng.tests_passed'), 'automated tests passing (leakage, metrics, onset timing, dashboard)'], [F('eng.registry_entries'), 'registered experiments and work items (location, protocol, status)']];
   $('#glance').innerHTML = stats.map(([n, l]) => `<div class="stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('');
   const done = ['Data audit and event catalogue', 'Leakage-safe preprocessing and evaluation framework', 'Persistence, damped trend, ridge and XGBoost baselines', 'LSTM, GRU and Transformer baselines', 'Six-fold chronological cross-validation', '24 h versus 72 h input-window experiment', 'Upstream gauge feasibility study and research protocol (draft)', 'Onset-timing analysis', 'Historical-replay dashboard', 'Stage-only hybrid Transformer-LSTM trained and evaluated (did not beat the baselines)'];
@@ -325,11 +320,11 @@ function renderStatic() {
     return `<div class="phase ${cur ? 'current' : 'proposed'}"><span class="chip ${cur ? 'done' : 'prop'}">${cur ? 'Current: this evaluation' : 'Proposed'}</span><h3>${esc(p.name)}</h3><div class="theme">${esc(p.theme)}</div>
     <h4>Objectives</h4><ul class="plain">${p.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
     <h4>${cur ? 'Deliverables (with evidence)' : 'Planned deliverables'}</h4><ul class="check">${p.deliverables.map(d => `<li class="${d.done ? 'done' : 'todo'}"><span class="box" aria-hidden="true">${d.done ? '✓' : ''}</span><span>${esc(d.t)}${d.e ? ' ' + link(d.e) : ''}<span class="chip ${d.done ? 'done' : 'prop'}" style="margin-left:.4rem">${d.done ? 'done' : 'not started'}</span></span></li>`).join('')}</ul>
-    <h4>Work completed</h4><p>${esc(p.completed)}</p><h4>Work remaining</h4><p>${esc(p.remaining)}</p><h4>Expected demonstration</h4><p>${esc(p.demo)}</p>
-    <div class="progress-note"><b>${done} of ${n}</b> listed deliverables have been completed${cur ? ' (each linked to its evidence file)' : ''}.</div></div>`; }).join('');
-  $('#progressBasis').innerHTML = `<b>How progress is counted.</b> The counts above are deliverables listed on this page that exist with an evidence file; they are not percentages of the whole project, and the remaining phases are estimates that depend on faculty requirements and on the research guide's decisions. Task completion is not research validation: every experimental result so far is exploratory, no untouched-test (confirmatory) result exists, and the central question (does a hybrid help?) has not been tested.`;
+    <h4>Demonstration</h4><p>${esc(p.demo)}</p>
+    <div class="progress-note"><b>${done} of ${n}</b> deliverables done.</div></div>`; }).join('');
+  $('#progressBasis').innerHTML = `Counts are listed deliverables with an evidence file, not project percentages. All results so far are exploratory; no confirmatory (untouched-test) result exists yet.`;
   $('#milestones').innerHTML = D.milestones.map(m => `<div class="card ms"><div class="tags"><span class="chip done">${esc(m.task)}</span><span class="chip line">${esc(m.internal)}</span></div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><div class="meta"><b>Evidence strength:</b> ${esc(m.evidence_strength)}</div><div class="ev">${m.evidence.map(linkShort).join('')}</div></div>`).join('');
-  $('#testLine').textContent = `${D.tests.passed} passed, ${D.tests.failed} failed when this page was built on ${D.tests.ran_at}; this dashboard's own tests are not in that count`;
+  $('#testLine').textContent = `${D.tests.passed} passed, ${D.tests.failed} failed on ${D.tests.ran_at}`;
 }
 
 // ---------------------------------------------------------------- D. model comparison
@@ -345,9 +340,9 @@ function comparisonItems(ev, subset, h, metric) {
 }
 function renderModels() {
   const ev = state.ev, h = state.h, metric = state.m;
-  const note = ev === 'cv' ? `<b>Primary evidence: Phase 1D cross-validation</b> (${F('p1d.folds')} expanding-window folds; ${F('p1d.events_evaluated')} flood events from ${F('p1d.clusters_evaluated')} storm clusters; ${F('p1d.flood_rows').toLocaleString()} flood-window rows in ${F('p1d.flood_groups')} bootstrap groups). GRU and LSTM are single training seeds here. The Transformer was not part of the cross-validation.` :
-    `<b>Earlier experiment: Phase 1C, one chronological split</b> (test period 2022 onward; only ${F('p1c.test_events')} flood events, ${F('p1c.flood_rows')} flood-window rows in ${F('p1c.flood_groups')} bootstrap groups, so flood-window intervals are fragile). Deep models are means of 5 seeds. <b>Includes the Transformer</b>, which trained unstably (best epoch ${F('p1c.transformer_best_epoch_min')} to ${F('p1c.transformer_best_epoch_max')}); this is one untuned configuration, not evidence against Transformers. Not directly comparable with the cross-validation numbers.`;
-  $('#evNote').innerHTML = note + ' All numbers are exploratory.';
+  const note = ev === 'cv' ? `<b>Phase 1D cross-validation</b>: ${F('p1d.folds')} folds, ${F('p1d.events_evaluated')} flood events (${F('p1d.clusters_evaluated')} storm clusters). GRU and LSTM: one seed per fold. No Transformer.` :
+    `<b>Phase 1C single split</b> (2022 onward, only ${F('p1c.test_events')} flood events; 5 seeds). Includes the untuned Transformer. Not directly comparable with the cross-validation.`;
+  $('#evNote').innerHTML = note;
   const L = comparisonItems(ev, 'all', h, metric), R = comparisonItems(ev, state.s, h, metric), skill = metric === 'skill';
   $('#pL').textContent = SUBSET.all; $('#pR').textContent = SUBSET[state.s];
   $('#pLm').textContent = `${HLAB[h]} horizon; ${skill ? 'skill versus persistence (higher is better)' : 'RMSE in feet (lower is better)'}; whiskers = 95% interval`;
@@ -360,7 +355,7 @@ function renderModels() {
   const overlap = (items, b) => items.filter(i => i.key !== 'persistence' && i.key !== b.key && i.lo !== null && b.lo !== null && i.lo <= b.hi && i.hi >= b.lo).map(i => i.label);
   const bl = best(L), br = best(R);
   const word = skill ? 'highest skill' : 'lowest RMSE';
-  $('#readout').innerHTML = `<b>Reading the chart (${HLAB[h]}).</b> Ordinary conditions: the ${word} point estimate is ${esc(bl.label)} (${num(bl.value, skill ? 3 : 4)}${skill ? '' : ' ft'}); the intervals of ${overlap(L, bl).length} other non-reference models overlap it (${esc(overlap(L, bl).join(', ') || 'none')}). ${esc(SUBSET[state.s])}: the ${word} is ${esc(br.label)} (${num(br.value, skill ? 3 : 4)}${skill ? '' : ' ft'}), and ${overlap(R, br).length} other models have overlapping intervals (${esc(overlap(R, br).join(', ') || 'none')}). Errors in flood windows are an order of magnitude larger than over all rows, which is why ordinary-period accuracy alone says little about flood forecasting. Overlapping intervals mean the data cannot separate the models.`;
+  $('#readout').innerHTML = `<b>${HLAB[h]}.</b> Ordinary conditions: ${word} point estimate is ${esc(bl.label)} (${num(bl.value, skill ? 3 : 4)}${skill ? '' : ' ft'}); ${overlap(L, bl).length} other models overlap it. ${esc(SUBSET[state.s])}: ${word} is ${esc(br.label)} (${num(br.value, skill ? 3 : 4)}${skill ? '' : ' ft'}); ${overlap(R, br).length} overlap. Overlapping intervals: the data cannot separate the models.`;
 }
 function initModels() {
   const seg = (el, name, items, key, cb) => { el.innerHTML = items.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}" ${state[key] === v ? 'checked' : ''}><span>${l}</span></label>`).join(''); el.querySelectorAll('input').forEach(i => i.addEventListener('change', () => { state[key] = i.value; cb(); })); };
@@ -381,10 +376,10 @@ function renderFindings() {
     ticks(lo * 1.1, hi * 1.1, 6).forEach(t => g.push(`<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${H - 24}"/><text x="${X(t)}" y="${H - 8}" text-anchor="middle">${t}%</text>`)); g.push(`<line class="axis" x1="${X(0)}" x2="${X(0)}" y1="${mt}" y2="${H - 24}" stroke-width="2"/>`);
     items.forEach((it, i) => { const y = mt + i * rowH + 4, bh = rowH - 10; g.push(`<text x="${ml - 8}" y="${y + bh / 2 + 4}" text-anchor="end" class="t">${esc(it.label)}</text><rect x="${Math.min(X(0), X(it.value))}" y="${y}" width="${Math.abs(X(it.value) - X(0))}" height="${bh}" rx="2" fill="${it.color}" ${it.hollow ? 'fill-opacity=".35" stroke="' + it.color + '" stroke-width="2"' : ''} data-tip="${esc(it.tip)}"/><text x="${it.value >= 0 ? X(it.value) + 6 : X(it.value) - 6}" y="${y + bh / 2 + 4}" text-anchor="${it.value >= 0 ? 'start' : 'end'}">${esc(it.valueLabel)}</text>`); });
     f1.setAttribute('viewBox', `0 0 ${W} ${H}`); f1.innerHTML = g.join(''); })();
-  $('#f1l').innerHTML = `Flood-window RMSE relative to ridge regression (0% = same as ridge; positive = worse than ridge), ${HLAB[h]} horizon. Follows the horizon chosen in section D.`;
-  $('#f1a').textContent = `Ridge regression, a linear model on engineered stage-history features, is within a few percent of every neural network at each horizon; persistence is far worse, so the simple models are doing real work, but the networks add little on top.`;
+  $('#f1l').innerHTML = `Flood-window RMSE relative to ridge regression (0% = same as ridge; positive = worse than ridge), ${HLAB[h]} horizon.`;
+  $('#f1a').textContent = `Ridge regression, a linear model on engineered stage-history features, is within a few percent of every neural network at each horizon; persistence is far worse; the networks add little.`;
   $('#f1t').innerHTML = table(['Horizon', ...models.map(m => MODEL[m].l), 'Ridge (ft)'], HZ.map(x => [HLAB[x], ...models.map(m => sgn((val(m, x) / val('ridge_H', x) - 1) * 100, 1) + '%'), num(val('ridge_H', x), 3)]));
-  $('#f1n').innerHTML = `<b>What this does not show:</b> that ridge is the best possible model. These are pooled point estimates over ${F('p1d.flood_groups')} storm groups; the intervals are wide, and the networks are single training seeds. The deep models also use only the gauge's own stage history, which limits all models equally.`;
+  $('#f1n').innerHTML = `<b>Limit:</b> pooled estimates over ${F('p1d.flood_groups')} storm groups with wide intervals; networks are single seeds.`;
 
   // 2: GRU - ridge, Phase 1C versus Phase 1D (flood windows)
   const c = D.paired_1c.filter(r => r.subset === 'event_windows_stage10ft' && r.reference === 'ridge_H0' && r.model === 'gru'), d = D.paired_cv.filter(r => r.subset === 'event_windows_stage10ft' && r.reference === 'ridge_H' && r.model === 'gru');
@@ -397,7 +392,7 @@ function renderFindings() {
   $('#f2l').innerHTML = `<span><i style="background:var(--s2)"></i>Single split, Phase 1C (square; ${F('p1c.test_events')} flood events)</span><span><i style="background:var(--s1);border-radius:50%"></i>Cross-validation, Phase 1D (circle; ${F('p1d.events_evaluated')} flood events)</span><span>Whiskers: 95% intervals. Right panel: rapid rises (4 ft in 3 h) flagged in advance, 3 h horizon.</span>`;
   $('#f2a').innerHTML = `On the single 2022-onward split the GRU looked better than ridge. Under ${F('p1d.folds')}-fold cross-validation the sign reversed: the GRU is <b>worse</b> than ridge in flood windows, significantly so at 15 and 30 minutes. For rapid rises at 3 h, the fixed alarm rule flagged ${F('p1d.rise4_3h_hits.ridge_H')} (ridge), ${F('p1d.rise4_3h_hits.trend_v2')} (damped trend), ${F('p1d.rise4_3h_hits.gru')} (GRU) and ${F('p1d.rise4_3h_hits.lstm')} (LSTM) of ${F('p1d.rise4_events')} events.`;
   $('#f2t').innerHTML = table(['Evidence', 'Horizon', 'GRU minus ridge (ft)', '95% low', '95% high'], [...c.map(r => ['Phase 1C single split (post-hoc)', HLAB[r.horizon], sgn(r.rmse_diff_ft), sgn(r.ci_lo), sgn(r.ci_hi)]), ...d.map(r => ['Phase 1D cross-validation', HLAB[r.horizon], sgn(r.rmse_diff_ft), sgn(r.ci_lo), sgn(r.ci_hi)])], [0]);
-  $('#f2n').innerHTML = `<b>What this does not show:</b> that neural networks cannot work. The comparison uses one architecture family, one untuned configuration, hydrology-only inputs and a short flood record (${F('p1d.rise4_clusters')} storm clusters for the rapid-rise events). It shows only that no reliable advantage has been demonstrated, and that the early single-split result did not replicate.`;
+  $('#f2n').innerHTML = `<b>Limit:</b> one untuned architecture family and stage-only inputs; no advantage shown, not ruled out.`;
 
   // 3: example event with lag; lag bars from the onset analysis
   const ex = D.example, t0 = Date.parse(ex.t0.replace(' ', 'T') + ':00Z'), step = ex.step_min * 60000, K = 12;
@@ -422,10 +417,10 @@ function renderFindings() {
   const lagItems = lag.map(r => ({label:nm[r.variant], color:col[r.variant], value:3 - r.lead_f50_h, hollow:r.variant === 'persistence' || r.variant === 'GRU 72 h (all seeds)', valueLabel:`${(3 - r.lead_f50_h).toFixed(2)} h`, tip:`<b>${nm[r.variant]}</b>: median lag at half of the rise = ${(3 - r.lead_f50_h).toFixed(2)} h (lead ${r.lead_f50_h.toFixed(3)} h of a possible 3 h); at 10%: ${(3 - r.lead_f10_h).toFixed(2)} h; at 90%: ${(3 - r.lead_f90_h).toFixed(2)} h`}));
   barChart($('#f3d'), lagItems, {xmin:0, xmax:3.4, unit:`median lag at half of the rise, 3 h forecast (hours); ${F('p1d.events_evaluated')} events`, ml:100});
   const b = D.onset.issue_vs_onset_50.filter(r => r.horizon === '3h'); const half = b.find(r => r.variant === 'GRU 24 h');
-  $('#f3e').innerHTML = `<div class="callout"><b>Before the rise begins, the forecasts show nothing.</b> Across all ${F('p1d.events_evaluated')} events, the number in which any model (GRU 24 h or 72 h, damped trend, ridge, persistence) issued a forecast of half the eventual rise before the river began to rise: <b>${F('onset.half_rise_before_onset_events_max')}</b>. The first such forecast came a median ${num(half.median_issue_vs_onset_h, 2)} h after the onset for the 24 h GRU.</div>`;
-  $('#f3a').innerHTML = `In the 2025-07-05 flood the 3 h GRU forecast first showed 10 ft <b>${((tG10 - tObs10) / 3600000).toFixed(2)} h</b> after the river did, essentially persistence arriving 3 h late. Over the ${F('p1d.events_evaluated')} events a 3 h forecast shows half of a rise a median <b>${F('onset.lag_f50_3h')} h</b> after the river reached it (${F('onset.lag_f10_3h')} to ${F('onset.lag_f90_3h')} h from the start to near the peak), out of a maximum possible 3 h.`;
+  $('#f3e').innerHTML = `<div class="callout">Events in which any model forecast half of a rise before it began: <b>${F('onset.half_rise_before_onset_events_max')} of ${F('p1d.events_evaluated')}</b>.</div>`;
+  $('#f3a').innerHTML = `In the 2025-07-05 flood the 3 h GRU forecast first showed 10 ft <b>${((tG10 - tObs10) / 3600000).toFixed(2)} h</b> after the river did. Over the ${F('p1d.events_evaluated')} events a 3 h forecast shows half of a rise a median <b>${F('onset.lag_f50_3h')} h</b> after the river reached it (maximum possible: 3 h).`;
   $('#f3t').innerHTML = table(['Variant (3 h forecasts)', 'Lead at 10%', 'Lead at 50%', 'Lead at 90%', 'Lag at 50% (h)'], lag.map(r => [nm[r.variant], num(r.lead_f10_h, 3), num(r.lead_f50_h, 3), num(r.lead_f90_h, 3), num(3 - r.lead_f50_h, 2)]), [0]);
-  $('#f3n').innerHTML = `<b>What this does not show:</b> that a better model could not anticipate rises. These models see only the gauge's own stage history; the rain that starts a flash flood is not in their inputs. The 2025 example is a single official-stage flood; the medians use ${F('p1d.events_evaluated')} events, ${F('onset.ambiguous_events')} of which have ambiguous onsets. Post-hoc descriptive analysis.`;
+  $('#f3n').innerHTML = `<b>Limit:</b> the models see only stage history, not the rain that starts a flood; ${F('onset.ambiguous_events')} of ${F('p1d.events_evaluated')} onsets are ambiguous.`;
 
   // 4: upstream leads
   const up = D.upstream.slice().sort((a, b) => a.event_start_utc < b.event_start_utc ? -1 : 1), svg4 = $('#f4c'), W4 = width(svg4), ml4 = 150, mr4 = 20, mt4 = 12, rh = 24, H4 = mt4 + up.length * rh + 44;
@@ -444,7 +439,7 @@ function renderFindings() {
   $('#f4l').innerHTML = `<span><i style="background:var(--s1);border-radius:50%"></i>Upstream-led (${F('up.class_up')} events)</span><span><i style="background:var(--s2)"></i>Local or downstream-led (${F('up.class_local')})</span><span><i style="background:var(--ref);opacity:.5"></i>Ambiguous (${F('up.class_amb')})</span>`;
   $('#f4a').innerHTML = `In ${F('up.class_up')} of the ${F('p1d.events_evaluated')} evaluated events (${F('up.clusters_up')} storms, ${F('up.upstream_led_ge25')} of them official-stage floods) gauges upstream rose <b>${F('up.lead_min_h')} to ${F('up.lead_max_h')} hours</b> before Spring Branch: information the current models never see. In ${F('up.class_local')} events the rain fell near or below the upstream gauges, so upstream stage offers no warning.`;
   $('#f4t').innerHTML = table(['Event start (UTC)', 'Peak (ft)', 'Class', 'Lead v2 (h)', 'Lead v3 (h)', 'Fold', 'Cluster'], up.map(r => [r.event_start_utc, num(r.peak_ft, 2), esc(r.proposed_class), num(r.v2_best_lead_h_15min_grid, 2), num(r.v3_best_lead_h_15min_grid, 2), r.fold, r.storm_cluster]), [0, 2]);
-  $('#f4n').innerHTML = `<b>What this does not show:</b> that a model can use the upstream signal, or that it would help every flood. The classes describe how upstream gauges responded, not where the rain fell, and were set with post-event information (used only to stratify, never as an input). Gauges dropped out during two of the largest floods, and the upstream-led group is sensitive to the timing rule. The upstream-input experiment has not been run.`;
+  $('#f4n').innerHTML = `<b>Limit:</b> no model has used the upstream signal yet; classes were set post-event and are sensitive to the timing rule.`;
 
   // 5: 72 h - 24 h
   const w = D.window.paired.filter(r => r.subset === 'all' || r.subset === 'flood_windows_10ft'), rows5 = [];
@@ -455,7 +450,7 @@ function renderFindings() {
   const dc = D.window.decision;
   $('#f5a').innerHTML = `The pre-registered rule (written before training) adopts 72 h only if it consistently improves flood-window error at two or more horizons. It improved at <b>${F('p1e.consistent_horizons')} of 4</b>; all-row error was significantly worse at ${F('p1e.all_rows_worse_horizons')} horizons (by ${F('p1e.all_rows_worse_pct_min')} to ${F('p1e.all_rows_worse_pct_max')}%), training was <b>${F('p1e.slowdown')} times</b> slower, and detection and onset timing were not better. Decision: keep 24 h.`;
   $('#f5t').innerHTML = table(['Horizon', 'Flood-window difference (ft)', 'Interval', 'Folds 72 h better (need 4 of 6)', 'Seeds 72 h better (need 3 of 3)', 'Consistent improvement'], dc.map(r => [HLAB[r.horizon], sgn(r.flood10_pooled_diff, 4), esc(r.flood10_ci), esc(r['(ii) folds 72h better (need >=4 of 6)']), esc(r['(iii) seeds 72h better (need 3 of 3)']), r['CONSISTENT IMPROVEMENT'] ? 'yes' : 'no']), [0]);
-  $('#f5n').innerHTML = `<b>What this does not show:</b> that longer context can never help. ${F('p1e.seeds')} seeds, ${F('p1d.folds')} folds and hyperparameters inherited from an earlier phase limit the conclusion; the likely reason (days 2 and 3 of stage history carry no new information about rain) was not tested. Positive values mean the 72 h model had the larger error.`;
+  $('#f5n').innerHTML = `<b>Limit:</b> ${F('p1e.seeds')} seeds and inherited hyperparameters. Positive values = 72 h worse.`;
 }
 
 // ---------------------------------------------------------------- F, G, H, I
@@ -467,11 +462,11 @@ function renderRest() {
   $('#notImpl').innerHTML = D.demo.not_implemented.map(x => `<li>${esc(x)}</li>`).join('');
   $('#limCards').innerHTML = D.limitations.map(l => `<div class="card"><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p><div class="meta">Evidence: ${link(l.e)}</div></div>`).join('');
   $('#nextCards').innerHTML = D.next_steps.map(n => `<div class="card"><h3>${esc(n.phase)}</h3><ul class="plain">${n.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-  $('#whyBefore').innerHTML = `The stage-only hybrid is consistent with the information limit the baselines already showed: trained on the same inputs it did not beat ridge or the GRU, no model has forecast half of a rise before it began, and simple methods match the neural networks. Strong, leakage-safe baselines let that negative result be judged fairly; the upstream-input study tests whether the missing information (where the rain fell, what rose upstream) is the real constraint. If it is, the hybrid's job becomes using that information well, which is a sharper research question than a larger model on the same inputs (now tested and not helpful). The central claim may therefore be reframed with the research guide's agreement.`;
+  $('#whyBefore').innerHTML = `With stage-only inputs, simple baselines match the neural networks and no model anticipates a rise. The upstream-input study tests whether the missing information (upstream rises, rainfall) is the constraint; the central claim may be reframed with the research guide.`;
   const fr = Object.entries(D.facts).map(([k, v]) => [`<code>${esc(k)}</code>`, esc(typeof v.value === 'number' ? v.value.toLocaleString() : String(v.value)), esc(v.source), esc(v.how)]);
   $('#factTable').innerHTML = table(['Fact', 'Value', 'Source', 'How derived'], fr, [0, 2, 3]);
   $('#srcTable').innerHTML = table(['File', 'SHA-256'], Object.entries(D.sources).map(([k, v]) => [esc(k), `<code>${v}</code>`]), [0, 1]);
-  $('#foot').innerHTML = `Built ${esc(D.meta.built)} from saved result tables by <code>scripts/build_evaluation_dashboard.py</code>. ${esc(D.meta.notice)}`;
+  $('#foot').innerHTML = `Built ${esc(D.meta.built)} from saved result tables by <code>scripts/build_evaluation_dashboard.py</code>. Exploratory research results; not an operational system.`;
   // strip: events at or above 10 ft by date
   const s = D.strip.map(r => ({...r, t:Date.parse(r.event_start.replace(' ', 'T').replace('+00:00', 'Z'))})), svg = $('#stripC'), W = width(svg), ml = 44, mr = 16, mt = 10, mH = 230, H = mt + mH + 40, t0 = Date.parse('2009-10-01T00:00:00Z'), t1 = Date.parse('2027-02-01T00:00:00Z');
   const X = t => ml + (t - t0) / (t1 - t0) * (W - ml - mr), Y = v => mt + mH - v / 40 * mH, g = [];
